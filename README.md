@@ -2,6 +2,8 @@
 
 Hệ thống học tập cá nhân hóa: tải tài liệu PDF, hỏi đáp có trích nguồn, sinh quiz trắc nghiệm, chấm điểm, theo dõi tiến độ theo chủ đề và gợi ý ôn tập.
 
+> *Ảnh chụp với dữ liệu minh họa: câu hỏi quiz do Gemini sinh và được hệ thống chấm thật, còn câu trả lời do script chọn để tạo lịch sử học mẫu.*
+
 ![Tổng quan](screenshots/tong-quan.png)
 
 ![Điểm theo thời gian](screenshots/bieu-do.png)
