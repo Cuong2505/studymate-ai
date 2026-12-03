@@ -2,6 +2,14 @@
 
 Hệ thống học tập cá nhân hóa: tải tài liệu PDF, hỏi đáp có trích nguồn, sinh quiz trắc nghiệm, chấm điểm, theo dõi tiến độ theo chủ đề và gợi ý ôn tập.
 
+![Tổng quan](screenshots/tong-quan.png)
+
+| Hỏi đáp có trích nguồn | Quiz: chấm điểm và giải thích |
+|---|---|
+| ![Hỏi đáp](screenshots/hoi-dap.png) | ![Quiz](screenshots/quiz.png) |
+
+![Gợi ý ôn tập](screenshots/goi-y-on-tap.png)
+
 ## Vấn đề
 
 Người học thường có nhiều tài liệu nhưng khó biết mình đã hiểu phần nào. Chatbot thông thường trả lời bằng kiến thức chung, có thể bịa và không chỉ ra nguồn. StudyMate AI chỉ dùng chính tài liệu của người học: trả lời kèm trang nguồn, tạo câu hỏi kiểm tra từ tài liệu, rồi dùng kết quả làm bài để chỉ ra chủ đề cần ôn.
