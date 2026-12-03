@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cấu trúc dữ liệu cơ bản</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: Arial, sans-serif; font-size: 11.5pt; line-height: 1.5; }
+  section { page-break-after: always; }
+  section:last-child { page-break-after: auto; }
+  h2 { font-size: 15pt; }
+</style>
+</head>
+<body>
+<section>
+<h2>Bài 1: Mảng</h2>
+<p>Cấu trúc dữ liệu là cách tổ chức dữ liệu trong bộ nhớ để chương trình truy cập và xử lý hiệu quả. Chọn đúng cấu trúc dữ liệu giúp thuật toán chạy nhanh hơn và code dễ hiểu hơn.</p>
+<p>Mảng (array) lưu các phần tử liên tiếp nhau trong bộ nhớ. Mỗi phần tử có một chỉ số, thường bắt đầu từ 0. Vì các phần tử nằm liền nhau, máy tính tính được ngay địa chỉ của phần tử thứ i, nên truy cập theo chỉ số mất thời gian hằng số, ký hiệu O(1).</p>
+<p>Nhược điểm của mảng là chèn hoặc xóa ở giữa rất chậm: phải dịch chuyển tất cả phần tử phía sau, mất thời gian O(n) với n là số phần tử. Mảng tĩnh có kích thước cố định khi tạo. Mảng động, như list trong Python, tự cấp phát vùng nhớ lớn hơn khi đầy, nhờ vậy thêm phần tử vào cuối trung bình vẫn mất O(1).</p>
+<p>Tìm một giá trị trong mảng chưa sắp xếp phải duyệt lần lượt từng phần tử (tìm kiếm tuần tự), mất O(n). Nếu mảng đã sắp xếp, có thể dùng tìm kiếm nhị phân: so sánh với phần tử ở giữa rồi bỏ đi một nửa mảng sau mỗi bước, chỉ mất O(log n).</p>
+</section>
+<section>
+<h2>Bài 2: Danh sách liên kết</h2>
+<p>Danh sách liên kết (linked list) gồm các nút (node). Mỗi nút chứa dữ liệu và một con trỏ trỏ tới nút kế tiếp. Nút đầu tiên gọi là head; nút cuối cùng trỏ tới giá trị rỗng (null) để báo hết danh sách.</p>
+<p>Khác với mảng, các nút không cần nằm liền nhau trong bộ nhớ. Vì vậy chèn hoặc xóa một nút khi đã biết vị trí chỉ cần đổi vài con trỏ, mất O(1). Đổi lại, muốn tới phần tử thứ i phải đi lần lượt từ head, mất O(n), nên danh sách liên kết không hỗ trợ truy cập ngẫu nhiên nhanh như mảng.</p>
+<p>Danh sách liên kết đơn chỉ có con trỏ tới nút sau. Danh sách liên kết đôi có thêm con trỏ tới nút trước, giúp duyệt theo cả hai chiều và xóa nút dễ hơn, nhưng tốn thêm bộ nhớ cho mỗi nút.</p>
+</section>
+<section>
+<h2>Bài 3: Ngăn xếp và hàng đợi</h2>
+<p>Ngăn xếp (stack) hoạt động theo nguyên tắc LIFO (Last In, First Out): phần tử vào sau cùng được lấy ra trước tiên, giống một chồng đĩa. Hai thao tác chính là push (đưa vào đỉnh) và pop (lấy ra khỏi đỉnh), đều mất O(1). Ngăn xếp được dùng để lưu lời gọi hàm khi chạy chương trình, thực hiện chức năng hoàn tác (undo) và kiểm tra dấu ngoặc có khớp hay không.</p>
+<p>Hàng đợi (queue) hoạt động theo nguyên tắc FIFO (First In, First Out): phần tử vào trước được lấy ra trước, giống hàng người xếp hàng mua vé. Hai thao tác chính là enqueue (thêm vào cuối) và dequeue (lấy ra ở đầu). Hàng đợi được dùng để xếp lịch công việc, xử lý yêu cầu theo thứ tự đến và trong thuật toán tìm kiếm theo chiều rộng (BFS).</p>
+<p>Trong Python, có thể dùng list làm ngăn xếp với append và pop. Để làm hàng đợi nên dùng collections.deque, vì lấy phần tử ở đầu list mất O(n) còn deque chỉ mất O(1).</p>
+</section>
+<section>
+<h2>Bài 4: Bảng băm</h2>
+<p>Bảng băm (hash table) lưu dữ liệu theo cặp khóa và giá trị. Một hàm băm biến khóa thành một chỉ số trong mảng bên dưới, nhờ đó tìm, thêm và xóa theo khóa trung bình chỉ mất O(1). Dictionary trong Python là một bảng băm.</p>
+<p>Va chạm (collision) xảy ra khi hai khóa khác nhau được hàm băm đưa về cùng một chỉ số. Hai cách xử lý phổ biến là nối chuỗi (chaining), trong đó mỗi ô chứa một danh sách các phần tử, và địa chỉ mở (open addressing), trong đó tìm ô trống khác để đặt phần tử.</p>
+<p>Hệ số tải là tỷ lệ giữa số phần tử và số ô của bảng. Khi hệ số tải quá cao, va chạm tăng và thao tác chậm đi, nên bảng băm thường được mở rộng và băm lại toàn bộ phần tử. Trong trường hợp xấu nhất, khi mọi khóa va chạm, thao tác có thể mất O(n).</p>
+</section>
+<section>
+<h2>Bài 5: Cây nhị phân tìm kiếm</h2>
+<p>Cây là cấu trúc phân cấp gồm các nút; nút trên cùng gọi là gốc (root), nút không có con gọi là lá (leaf). Trong cây nhị phân, mỗi nút có tối đa hai con: con trái và con phải.</p>
+<p>Cây nhị phân tìm kiếm (BST) có tính chất: mọi giá trị trong cây con trái nhỏ hơn giá trị của nút, mọi giá trị trong cây con phải lớn hơn giá trị của nút. Nhờ vậy khi tìm kiếm, mỗi bước chỉ cần đi sang trái hoặc sang phải. Với cây cân bằng, tìm, thêm và xóa mất O(log n). Nếu chèn các giá trị theo thứ tự tăng dần, cây bị lệch thành một đường thẳng và các thao tác chậm đi thành O(n); cây AVL và cây đỏ-đen tự cân bằng để tránh điều này.</p>
+<p>Duyệt cây theo thứ tự giữa (in-order: con trái, nút, con phải) trên cây nhị phân tìm kiếm cho ra các giá trị theo thứ tự tăng dần. Ngoài ra còn có duyệt trước (pre-order) và duyệt sau (post-order).</p>
+</section>
+</body>
+</html>

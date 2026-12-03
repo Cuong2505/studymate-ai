@@ -4,6 +4,8 @@ Hệ thống học tập cá nhân hóa: tải tài liệu PDF, hỏi đáp có 
 
 ![Tổng quan](screenshots/tong-quan.png)
 
+![Điểm theo thời gian](screenshots/bieu-do.png)
+
 | Hỏi đáp có trích nguồn | Quiz: chấm điểm và giải thích |
 |---|---|
 | ![Hỏi đáp](screenshots/hoi-dap.png) | ![Quiz](screenshots/quiz.png) |
@@ -145,7 +147,7 @@ Mở `.env` và điền `GEMINI_API_KEY`. Không commit file `.env`.
 python -m streamlit run streamlit_app.py
 ```
 
-Mở http://localhost:8501. Database `studymate.db` và các bảng được tạo tự động. Chưa có PDF thì bấm **✨ Dùng 3 tài liệu mẫu** ở trang Tổng quan.
+Mở http://localhost:8501. Database `studymate.db` và các bảng được tạo tự động. Chưa có PDF thì bấm **✨ Dùng 3 tài liệu mẫu** ở trang Tổng quan. Thư mục `samples/` có thêm 2 PDF (Cấu trúc dữ liệu, Học máy cơ bản) để thử tải lên.
 
 ## Kiểm thử và đánh giá
 

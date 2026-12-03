@@ -146,7 +146,7 @@ def score_chart(history):
         .encode(
             x=x,
             y=alt.Y("diem:Q", title="Điểm (%)", scale=y_scale),
-            color=alt.Color("chu_de:N", title="Chủ đề", legend=alt.Legend(orient="bottom", labelLimit=0)),
+            color=alt.Color("chu_de:N", title="Chủ đề", legend=alt.Legend(orient="bottom", labelLimit=0, columns=4)),
             tooltip=[
                 alt.Tooltip("thoi_gian:N", title="Thời gian"),
                 alt.Tooltip("chu_de:N", title="Chủ đề"),

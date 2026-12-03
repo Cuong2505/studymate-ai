@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Học máy cơ bản</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: Arial, sans-serif; font-size: 11.5pt; line-height: 1.5; }
+  section { page-break-after: always; }
+  section:last-child { page-break-after: auto; }
+  h2 { font-size: 15pt; }
+</style>
+</head>
+<body>
+<section>
+<h2>Bài 1: Học máy là gì</h2>
+<p>Học máy (machine learning) là một nhánh của trí tuệ nhân tạo, trong đó máy tính học quy luật từ dữ liệu thay vì được lập trình sẵn từng quy tắc. Ví dụ, thay vì viết tay các điều kiện nhận biết thư rác, ta đưa cho mô hình nhiều thư đã được gắn nhãn "rác" hoặc "không rác" để mô hình tự tìm ra quy luật.</p>
+<p>Dữ liệu huấn luyện gồm nhiều mẫu. Mỗi mẫu được mô tả bằng các đặc trưng (feature), ví dụ diện tích, số phòng và vị trí của một căn nhà. Giá trị cần dự đoán, ví dụ giá căn nhà, gọi là nhãn (label) hoặc biến mục tiêu.</p>
+<p>Quá trình huấn luyện là tìm các tham số của mô hình sao cho sai số giữa dự đoán và nhãn thật là nhỏ nhất. Sai số này được đo bằng hàm mất mát (loss function). Thuật toán tối ưu phổ biến nhất là gradient descent: lặp đi lặp lại việc điều chỉnh tham số theo hướng làm hàm mất mát giảm. Bước điều chỉnh mỗi lần được quyết định bởi tốc độ học (learning rate).</p>
+</section>
+<section>
+<h2>Bài 2: Học có giám sát</h2>
+<p>Trong học có giám sát (supervised learning), mỗi mẫu huấn luyện đều có nhãn. Có hai loại bài toán chính. Hồi quy (regression) dự đoán một giá trị số liên tục, ví dụ dự đoán giá nhà hoặc nhiệt độ ngày mai. Phân loại (classification) dự đoán một nhãn thuộc một tập hữu hạn, ví dụ thư rác hay không, hoặc ảnh chứa chó, mèo hay chim.</p>
+<p>Hồi quy tuyến tính là mô hình hồi quy đơn giản nhất: dự đoán bằng tổng có trọng số của các đặc trưng cộng thêm một hệ số chặn. Hồi quy logistic, dù có tên là hồi quy, lại là mô hình phân loại: nó đưa ra xác suất mẫu thuộc lớp dương bằng hàm sigmoid, rồi so với ngưỡng, thường là 0,5.</p>
+<p>Các mô hình phân loại khác thường gặp gồm cây quyết định, rừng ngẫu nhiên (random forest) và k láng giềng gần nhất (k-NN). Thuật toán k-NN gán cho mẫu mới nhãn phổ biến nhất trong k mẫu huấn luyện gần nó nhất.</p>
+</section>
+<section>
+<h2>Bài 3: Học không giám sát</h2>
+<p>Trong học không giám sát (unsupervised learning), dữ liệu không có nhãn. Mô hình phải tự tìm cấu trúc ẩn trong dữ liệu.</p>
+<p>Phân cụm (clustering) chia dữ liệu thành các nhóm sao cho các mẫu trong cùng một nhóm giống nhau. Thuật toán K-means là ví dụ tiêu biểu: chọn trước số cụm k, đặt k tâm cụm, gán mỗi mẫu vào tâm gần nhất, rồi tính lại tâm bằng trung bình các mẫu trong cụm; lặp lại cho tới khi các tâm không thay đổi nữa. Phân cụm được dùng để phân nhóm khách hàng theo hành vi mua sắm.</p>
+<p>Giảm chiều dữ liệu giữ lại thông tin quan trọng nhất bằng ít đặc trưng hơn. Phương pháp phân tích thành phần chính (PCA) tìm các hướng mà dữ liệu biến thiên nhiều nhất và chiếu dữ liệu lên các hướng đó. Giảm chiều giúp trực quan hóa dữ liệu và làm mô hình huấn luyện nhanh hơn.</p>
+</section>
+<section>
+<h2>Bài 4: Quá khớp và chia dữ liệu</h2>
+<p>Quá khớp (overfitting) xảy ra khi mô hình học thuộc cả nhiễu của dữ liệu huấn luyện: sai số trên tập huấn luyện rất thấp nhưng sai số trên dữ liệu mới lại cao. Ngược lại, chưa khớp (underfitting) xảy ra khi mô hình quá đơn giản, sai số cao trên cả dữ liệu huấn luyện lẫn dữ liệu mới.</p>
+<p>Để biết mô hình có tổng quát hóa tốt hay không, dữ liệu được chia thành ba phần: tập huấn luyện (training set) để học tham số, tập kiểm định (validation set) để chọn mô hình và siêu tham số, và tập kiểm tra (test set) chỉ dùng một lần cuối cùng để đánh giá. Cách chia phổ biến là khoảng 70% huấn luyện, 15% kiểm định và 15% kiểm tra.</p>
+<p>Các cách giảm quá khớp gồm: thu thập thêm dữ liệu, dùng mô hình đơn giản hơn, chính quy hóa (regularization) để phạt các trọng số quá lớn, và dừng sớm (early stopping) khi sai số trên tập kiểm định bắt đầu tăng. Kiểm định chéo k-fold chia dữ liệu thành k phần, lần lượt dùng mỗi phần làm tập kiểm định, giúp đánh giá ổn định hơn khi dữ liệu ít.</p>
+</section>
+<section>
+<h2>Bài 5: Đánh giá mô hình phân loại</h2>
+<p>Độ chính xác (accuracy) là tỷ lệ mẫu được dự đoán đúng trên tổng số mẫu. Khi dữ liệu mất cân bằng, accuracy dễ gây hiểu lầm: nếu chỉ 1% giao dịch là gian lận, một mô hình luôn đoán "không gian lận" vẫn đạt accuracy 99% dù không phát hiện được giao dịch gian lận nào.</p>
+<p>Ma trận nhầm lẫn (confusion matrix) đếm bốn trường hợp: dương thật (TP), âm thật (TN), dương giả (FP) và âm giả (FN). Từ đó tính precision = TP / (TP + FP), cho biết trong các mẫu mô hình đoán là dương có bao nhiêu mẫu đúng; và recall = TP / (TP + FN), cho biết mô hình tìm được bao nhiêu phần trong các mẫu dương thật.</p>
+<p>F1-score là trung bình điều hòa của precision và recall, hữu ích khi cần cân bằng hai chỉ số này. Trong chẩn đoán bệnh, recall thường được ưu tiên vì bỏ sót người bệnh (âm giả) nguy hiểm hơn báo nhầm. Với bộ lọc thư rác, precision quan trọng hơn vì đánh dấu nhầm thư quan trọng là rác gây hại cho người dùng.</p>
+</section>
+</body>
+</html>
