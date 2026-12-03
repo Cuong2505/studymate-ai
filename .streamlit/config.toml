@@ -1,0 +1,13 @@
+[server]
+# Khớp với MAX_FILE_SIZE_MB trong app/document_service.py
+maxUploadSize = 50
+
+[theme]
+base = "light"
+primaryColor = "#4F46E5"
+backgroundColor = "#F7F8FC"
+secondaryBackgroundColor = "#EEF0FA"
+textColor = "#1E1B4B"
+borderColor = "#E2E5F1"
+baseRadius = "0.75rem"
+font = "sans-serif"

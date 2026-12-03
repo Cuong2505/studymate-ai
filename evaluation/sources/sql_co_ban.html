@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cơ sở dữ liệu và SQL cơ bản</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: Arial, sans-serif; font-size: 11.5pt; line-height: 1.5; }
+  section { page-break-after: always; }
+  section:last-child { page-break-after: auto; }
+  h2 { font-size: 15pt; }
+</style>
+</head>
+<body>
+<section>
+<h2>Bài 1: Cơ sở dữ liệu quan hệ</h2>
+<p>Cơ sở dữ liệu là tập hợp dữ liệu được tổ chức để lưu trữ, tìm kiếm và cập nhật dễ dàng. Phần mềm dùng để tạo và quản lý cơ sở dữ liệu được gọi là hệ quản trị cơ sở dữ liệu (DBMS). Một số hệ quản trị phổ biến là MySQL, PostgreSQL, SQL Server và SQLite.</p>
+<p>Trong mô hình quan hệ, dữ liệu được lưu trong các bảng. Mỗi bảng gồm nhiều hàng và nhiều cột. Mỗi hàng, còn gọi là bản ghi, mô tả một đối tượng cụ thể, ví dụ một sinh viên. Mỗi cột, còn gọi là thuộc tính, mô tả một đặc điểm của đối tượng, ví dụ họ tên hoặc ngày sinh. Mỗi cột có một kiểu dữ liệu xác định như INTEGER cho số nguyên, TEXT cho chuỗi và REAL cho số thực.</p>
+<p>SQLite khác các hệ quản trị khác ở chỗ nó không cần chạy một máy chủ riêng: toàn bộ cơ sở dữ liệu được lưu trong một file duy nhất trên máy. Vì vậy SQLite rất hợp cho ứng dụng nhỏ, ứng dụng di động và việc học tập. Ngược lại, MySQL và PostgreSQL chạy như một máy chủ, cho phép nhiều người dùng truy cập cùng lúc qua mạng.</p>
+<p>SQL (Structured Query Language) là ngôn ngữ chuẩn để làm việc với cơ sở dữ liệu quan hệ. Các lệnh SQL thường được chia thành nhóm định nghĩa dữ liệu, như CREATE TABLE để tạo bảng, và nhóm thao tác dữ liệu, như SELECT, INSERT, UPDATE và DELETE.</p>
+</section>
+<section>
+<h2>Bài 2: Khóa chính và khóa ngoại</h2>
+<p>Khóa chính (primary key) là cột hoặc nhóm cột dùng để xác định duy nhất mỗi hàng trong bảng. Giá trị của khóa chính không được trùng nhau giữa hai hàng và không được để trống (NULL). Ví dụ, trong bảng sinh_vien, cột ma_sinh_vien thường được chọn làm khóa chính vì mỗi sinh viên có một mã riêng.</p>
+<p>Khi khóa chính gồm nhiều cột thì gọi là khóa tổ hợp. Ví dụ, bảng diem có thể dùng cặp (ma_sinh_vien, ma_mon_hoc) làm khóa chính, vì một sinh viên chỉ có một điểm cho mỗi môn.</p>
+<p>Khóa ngoại (foreign key) là cột trong một bảng tham chiếu tới khóa chính của một bảng khác, dùng để liên kết hai bảng. Ví dụ, cột ma_lop trong bảng sinh_vien là khóa ngoại tham chiếu tới cột ma_lop của bảng lop. Nhờ khóa ngoại, hệ quản trị có thể đảm bảo tính toàn vẹn tham chiếu: không thể thêm một sinh viên thuộc mã lớp không tồn tại trong bảng lop.</p>
+<p>Quan hệ giữa hai bảng thường thuộc một trong ba loại: một-một, một-nhiều và nhiều-nhiều. Quan hệ một-nhiều là phổ biến nhất, ví dụ một lớp có nhiều sinh viên. Quan hệ nhiều-nhiều, ví dụ sinh viên và môn học, cần thêm một bảng trung gian chứa hai khóa ngoại.</p>
+</section>
+<section>
+<h2>Bài 3: Truy vấn dữ liệu với SELECT</h2>
+<p>Lệnh SELECT dùng để lấy dữ liệu từ bảng. Cú pháp cơ bản là SELECT danh_sách_cột FROM tên_bảng. Dấu sao (*) có nghĩa là lấy tất cả các cột, ví dụ SELECT * FROM sinh_vien.</p>
+<p>Mệnh đề WHERE dùng để lọc các hàng thỏa mãn điều kiện, ví dụ SELECT ho_ten FROM sinh_vien WHERE nam_sinh &gt; 2003. Có thể kết hợp nhiều điều kiện bằng AND và OR. Toán tử BETWEEN kiểm tra giá trị nằm trong một khoảng, còn IN kiểm tra giá trị thuộc một danh sách.</p>
+<p>Toán tử LIKE dùng để tìm theo mẫu chuỗi. Ký tự % thay cho một chuỗi bất kỳ (kể cả rỗng), còn ký tự _ thay cho đúng một ký tự. Ví dụ, WHERE ho_ten LIKE 'Nguyễn%' tìm những người có họ Nguyễn.</p>
+<p>Mệnh đề ORDER BY dùng để sắp xếp kết quả. Mặc định sắp xếp tăng dần (ASC); muốn sắp xếp giảm dần thì thêm DESC, ví dụ ORDER BY diem DESC. Mệnh đề LIMIT giới hạn số hàng trả về, ví dụ LIMIT 10 chỉ lấy 10 hàng đầu tiên. Từ khóa DISTINCT dùng để loại bỏ các hàng trùng lặp trong kết quả, ví dụ SELECT DISTINCT que_quan FROM sinh_vien.</p>
+<p>Giá trị NULL nghĩa là không có dữ liệu. Để kiểm tra NULL phải dùng IS NULL hoặc IS NOT NULL, không dùng dấu bằng.</p>
+</section>
+<section>
+<h2>Bài 4: Thêm, sửa và xóa dữ liệu</h2>
+<p>Lệnh INSERT INTO dùng để thêm hàng mới, ví dụ INSERT INTO sinh_vien (ma_sinh_vien, ho_ten) VALUES ('SV01', 'Trần An'). Nếu không liệt kê tên cột thì phải cung cấp giá trị cho tất cả các cột theo đúng thứ tự trong bảng.</p>
+<p>Lệnh UPDATE dùng để sửa dữ liệu đã có, ví dụ UPDATE sinh_vien SET ho_ten = 'Trần Bình' WHERE ma_sinh_vien = 'SV01'. Cần đặc biệt cẩn thận với mệnh đề WHERE: nếu quên WHERE, lệnh UPDATE sẽ sửa tất cả các hàng trong bảng.</p>
+<p>Lệnh DELETE FROM dùng để xóa hàng, ví dụ DELETE FROM sinh_vien WHERE ma_sinh_vien = 'SV01'. Tương tự UPDATE, nếu thiếu WHERE thì mọi hàng trong bảng đều bị xóa, nhưng bảng vẫn còn. Khác với DELETE, lệnh DROP TABLE xóa toàn bộ bảng, bao gồm cả cấu trúc và dữ liệu.</p>
+<p>Giao dịch (transaction) là một nhóm lệnh được thực hiện như một khối thống nhất: hoặc tất cả cùng thành công, hoặc không lệnh nào có hiệu lực. Lệnh COMMIT xác nhận lưu các thay đổi của giao dịch, còn ROLLBACK hủy bỏ các thay đổi chưa được xác nhận. Ví dụ, khi chuyển tiền giữa hai tài khoản, việc trừ tiền ở tài khoản này và cộng tiền ở tài khoản kia phải nằm trong cùng một giao dịch.</p>
+</section>
+<section>
+<h2>Bài 5: Hàm gộp và GROUP BY</h2>
+<p>Hàm gộp tính toán trên nhiều hàng và trả về một giá trị. Các hàm gộp thường dùng là COUNT (đếm), SUM (tính tổng), AVG (tính trung bình), MIN (giá trị nhỏ nhất) và MAX (giá trị lớn nhất). Ví dụ, SELECT AVG(diem) FROM diem tính điểm trung bình của tất cả các hàng.</p>
+<p>Cần phân biệt COUNT(*) và COUNT(tên_cột): COUNT(*) đếm tất cả các hàng, còn COUNT(tên_cột) chỉ đếm những hàng mà cột đó không phải NULL.</p>
+<p>Mệnh đề GROUP BY chia các hàng thành từng nhóm có cùng giá trị ở một cột, rồi áp dụng hàm gộp cho từng nhóm. Ví dụ, SELECT ma_lop, COUNT(*) FROM sinh_vien GROUP BY ma_lop cho biết số sinh viên của mỗi lớp.</p>
+<p>Mệnh đề HAVING dùng để lọc các nhóm sau khi đã gộp, ví dụ HAVING COUNT(*) &gt; 30 chỉ giữ các lớp có hơn 30 sinh viên. Điểm khác nhau quan trọng: WHERE lọc từng hàng trước khi gộp nhóm, còn HAVING lọc các nhóm sau khi gộp. Vì vậy không thể dùng hàm gộp trong WHERE, nhưng có thể dùng trong HAVING.</p>
+<p>Thứ tự viết các mệnh đề trong một câu truy vấn là: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY và cuối cùng là LIMIT.</p>
+</section>
+<section>
+<h2>Bài 6: Kết nối bảng, chỉ mục và chuẩn hóa</h2>
+<p>Phép JOIN dùng để kết hợp dữ liệu từ nhiều bảng dựa trên cột liên kết, thường là khóa ngoại. INNER JOIN chỉ trả về những hàng có giá trị khớp ở cả hai bảng. LEFT JOIN trả về toàn bộ hàng của bảng bên trái; với những hàng không có hàng khớp ở bảng bên phải, các cột của bảng phải sẽ nhận giá trị NULL. Ví dụ, SELECT sv.ho_ten, l.ten_lop FROM sinh_vien sv INNER JOIN lop l ON sv.ma_lop = l.ma_lop.</p>
+<p>Chỉ mục (index) là cấu trúc dữ liệu phụ giúp tìm kiếm nhanh hơn, giống như mục lục của một cuốn sách. Chỉ mục được tạo bằng lệnh CREATE INDEX. Tuy nhiên chỉ mục tốn thêm dung lượng lưu trữ và làm các thao tác thêm, sửa, xóa chậm hơn, vì mỗi lần dữ liệu thay đổi thì chỉ mục cũng phải được cập nhật. Vì vậy chỉ nên tạo chỉ mục cho những cột thường xuyên dùng để tìm kiếm hoặc kết nối bảng.</p>
+<p>Chuẩn hóa là quá trình tổ chức lại các bảng để giảm dư thừa dữ liệu và tránh dữ liệu mâu thuẫn khi cập nhật. Dạng chuẩn thứ nhất (1NF) yêu cầu mỗi ô chỉ chứa một giá trị nguyên tố, không chứa danh sách nhiều giá trị. Dạng chuẩn thứ hai (2NF) yêu cầu thêm rằng mọi cột không phải khóa phải phụ thuộc vào toàn bộ khóa chính, chứ không chỉ một phần của khóa tổ hợp.</p>
+</section>
+</body>
+</html>

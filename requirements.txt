@@ -1,0 +1,7 @@
+sqlalchemy
+pypdf
+streamlit
+pytest
+faiss-cpu
+numpy
+google-genai

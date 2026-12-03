@@ -1,0 +1,180 @@
+# StudyMate AI
+
+Hệ thống học tập cá nhân hóa: tải tài liệu PDF, hỏi đáp có trích nguồn, sinh quiz trắc nghiệm, chấm điểm, theo dõi tiến độ theo chủ đề và gợi ý ôn tập.
+
+## Vấn đề
+
+Người học thường có nhiều tài liệu nhưng khó biết mình đã hiểu phần nào. Chatbot thông thường trả lời bằng kiến thức chung, có thể bịa và không chỉ ra nguồn. StudyMate AI chỉ dùng chính tài liệu của người học: trả lời kèm trang nguồn, tạo câu hỏi kiểm tra từ tài liệu, rồi dùng kết quả làm bài để chỉ ra chủ đề cần ôn.
+
+## Chức năng
+
+Ứng dụng Streamlit có 4 tab:
+
+| Tab | Chức năng |
+|---|---|
+| 📊 Tổng quan | Số liệu chung, biểu đồ điểm theo thời gian, tỷ lệ đúng theo chủ đề, mức độ (Cần cải thiện / Đang tiến bộ / Tốt / Thành thạo), gợi ý ôn tập kèm trang cần đọc lại. |
+| 📄 Tài liệu | Tải PDF (kiểm tra đuôi file, dung lượng ≤ 50 MB, file PDF thật, chưa tải trùng). Trích chữ từng trang, chia đoạn có phần gối đầu, tạo embedding, xem lại từng đoạn, xóa tài liệu (kèm chủ đề, câu hỏi, lịch sử liên quan). Nút **Dùng 3 tài liệu mẫu** (Python, SQL, Mạng máy tính) để thử ngay. |
+| 💬 Hỏi đáp | Hỏi về tài liệu. Câu trả lời ghi nguồn dạng `[n]` kèm tên file và số trang. Nếu tài liệu không có thông tin, hệ thống nói rõ thay vì đoán. |
+| 📝 Quiz | AI gợi ý chủ đề cho tài liệu. Chọn chủ đề, số câu (1–10), độ khó (Dễ / Trung bình / Khó). Câu hỏi được kiểm tra trước khi lưu. Làm bài, chấm điểm, xem đáp án, giải thích, trang nguồn và lịch sử. |
+
+**PDF scan (thử nghiệm):** trang không có lớp chữ được gửi cho Gemini đọc (OCR), mỗi lần 10 trang, có thử lại và model dự phòng khi Google quá tải.
+
+## Công nghệ
+
+| Thành phần | Công nghệ |
+|---|---|
+| Ngôn ngữ | Python (đã chạy trên 3.14) |
+| Giao diện | Streamlit, gọi trực tiếp các service trong `app/` |
+| Database | SQLite + SQLAlchemy |
+| Đọc PDF | PyPDF |
+| Tìm kiếm vector | FAISS (`IndexFlatIP`, độ giống cosine) |
+| Embedding | Gemini `gemini-embedding-001`, 768 chiều |
+| LLM | Gemini `gemini-3.5-flash-lite` |
+| Kiểm thử | Pytest |
+
+## Kiến trúc
+
+```mermaid
+flowchart LR
+    UI[streamlit_app.py] --> DOC[document_service]
+    UI --> RAG[rag_service]
+    UI --> QUIZ[quiz_service]
+    UI --> ANA[analytics_service]
+    DOC --> EMB[embedding_service]
+    RAG --> EMB
+    QUIZ --> EMB
+    QUIZ --> RAG
+    EMB --> FAISS[(FAISS<br/>storage/faiss_index)]
+    EMB --> GEM[Gemini API]
+    RAG --> GEM
+    DOC --> DB[(SQLite<br/>studymate.db)]
+    RAG --> DB
+    QUIZ --> DB
+    ANA --> DB
+```
+
+| File | Vai trò |
+|---|---|
+| `app/database.py` | Kết nối SQLite, tạo bảng, nâng cấp bảng cũ (thêm cột `file_hash`) |
+| `app/models.py` | Các bảng SQLAlchemy |
+| `app/config.py` | Đọc `.env`, tạo client Gemini |
+| `app/document_service.py` | Kiểm tra, trích chữ, chia đoạn, lưu, chặn trùng, xóa tài liệu |
+| `app/ocr_service.py` | Đọc chữ trang scan bằng Gemini |
+| `app/embedding_service.py` | Tạo embedding, lưu/đọc FAISS, tìm kiếm |
+| `app/rag_service.py` | Hỏi đáp có trích nguồn |
+| `app/quiz_service.py` | Gợi ý chủ đề, sinh và kiểm tra câu hỏi, chấm điểm |
+| `app/analytics_service.py` | Tiến độ theo chủ đề và gợi ý ôn tập |
+
+## Database
+
+```mermaid
+erDiagram
+    documents ||--o{ document_chunks : "gồm"
+    documents ||--o{ topics : "có"
+    topics ||--o{ questions : "có"
+    document_chunks ||--o{ questions : "là nguồn của"
+    topics ||--o{ quiz_attempts : "được làm"
+    quiz_attempts ||--o{ user_answers : "gồm"
+    questions ||--o{ user_answers : "được trả lời"
+```
+
+- `documents`: tên file, đường dẫn lưu, dấu vân tay SHA-256 (chặn tải trùng), số trang, số đoạn.
+- `document_chunks`: nội dung đoạn, số trang, thứ tự. **ID của vector trong FAISS bằng `document_chunks.id`**, nên kết quả tìm kiếm luôn truy ngược được về tài liệu và trang.
+- `topics`: chủ đề của từng tài liệu (không trùng tên trong cùng tài liệu).
+- `questions`: câu hỏi, 4 lựa chọn, vị trí đáp án đúng, giải thích, độ khó, đoạn nguồn.
+- `quiz_attempts`, `user_answers`: mỗi lần nộp bài và từng câu trả lời (câu bỏ trống tính là sai).
+
+Tiến độ học được tính trực tiếp từ `user_answers` mỗi lần xem, không lưu bảng riêng, nên luôn khớp với lịch sử làm bài.
+
+## Luồng RAG
+
+```mermaid
+flowchart LR
+    A[PDF] --> B[Trích chữ từng trang] --> C[Chia đoạn 1000 ký tự,<br/>gối đầu 200] --> D[Embedding Gemini] --> E[(FAISS)]
+    Q[Câu hỏi] --> F[Embedding câu hỏi] --> G[Tìm 5 đoạn gần nhất] --> H[LLM trả lời<br/>chỉ dựa trên các đoạn] --> I[Câu trả lời + nguồn]
+    E --> G
+```
+
+LLM được yêu cầu ghi số đoạn `[n]` sau mỗi ý, và trả về một dấu hiệu cố định khi tài liệu không đủ thông tin. Code đọc các số `[n]`, bỏ số không tồn tại, rồi đổi thành tên file và trang.
+
+## Sinh quiz và gợi ý ôn tập
+
+- **Sinh quiz**: tìm các đoạn liên quan đến chủ đề trong đúng tài liệu đó, yêu cầu Gemini trả về JSON. Mỗi câu phải có nội dung, đúng 4 lựa chọn khác nhau, vị trí đáp án 0–3, giải thích và đoạn nguồn hợp lệ. Câu không đạt hoặc trùng với câu đã có bị loại kèm lý do.
+- **Gợi ý ôn tập**: tính trên 10 câu trả lời gần nhất của mỗi chủ đề (cần ít nhất 3 câu):
+
+| Tỷ lệ đúng | Mức độ | Gợi ý |
+|---|---|---|
+| ≥ 90% | Thành thạo | Chuyển sang chủ đề khác |
+| 70–89% | Tốt | Thử độ khó cao hơn |
+| 50–69% | Đang tiến bộ | Làm thêm quiz cùng độ khó, xem lại trang của câu sai |
+| < 50% | Cần cải thiện | Đọc lại các trang của câu sai, làm quiz độ khó Dễ |
+
+Vì chỉ tính các câu gần nhất, gợi ý thay đổi khi có kết quả mới. Các ngưỡng nằm ở đầu `app/analytics_service.py`.
+
+## Cài đặt
+
+Yêu cầu: Python 3, khóa API Gemini (lấy tại Google AI Studio). Đặt thư mục dự án ngoài `Documents` trên Windows.
+
+```powershell
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+Mở `.env` và điền `GEMINI_API_KEY`. Không commit file `.env`.
+
+## Cấu hình
+
+| Biến trong `.env` | Bắt buộc | Mặc định |
+|---|---|---|
+| `GEMINI_API_KEY` | Có | |
+| `GEMINI_EMBEDDING_MODEL` | Không | `gemini-embedding-001` |
+| `GEMINI_CHAT_MODEL` | Không | `gemini-3.5-flash-lite` |
+| `GEMINI_OCR_MODEL` | Không | giống `GEMINI_CHAT_MODEL` (dự phòng: `gemini-3.5-flash`) |
+
+## Chạy ứng dụng
+
+```powershell
+python -m streamlit run streamlit_app.py
+```
+
+Mở http://localhost:8501. Database `studymate.db` và các bảng được tạo tự động. Chưa có PDF thì bấm **✨ Dùng 3 tài liệu mẫu** ở trang Tổng quan.
+
+## Kiểm thử và đánh giá
+
+**Kiểm thử tự động** (69 test, không gọi API, Gemini được thay bằng hàm giả):
+
+```powershell
+python -m pytest
+```
+
+Bao gồm: kiểm tra và trích chữ PDF, OCR trang scan (chia lô, thử lại, đổi model), chia đoạn, chặn tải trùng, nâng cấp database, ánh xạ ID FAISS ↔ chunk, tìm kiếm, hỏi đáp và trích nguồn, từ chối khi thiếu thông tin, kiểm tra câu hỏi quiz, chấm điểm, xóa tài liệu kèm dữ liệu liên quan, phân loại mức độ, gợi ý thay đổi theo kết quả mới.
+
+**Đánh giá với Gemini thật** trong `evaluation/`: 3 tài liệu (Python, SQL, mạng máy tính; 16 trang, 25 đoạn) nằm chung một chỉ mục FAISS, 40 câu hỏi có đáp án, 10 câu hỏi ngoài tài liệu (gồm cả câu gần chủ đề như FULL OUTER JOIN, 3NF, cổng FTP), quiz cho 6 chủ đề:
+
+```powershell
+python -m evaluation.run_eval
+```
+
+Kết quả lần chạy ngày 04/12/2026 (chi tiết từng câu và cách đo trong [evaluation/results.md](evaluation/results.md)):
+
+| Chỉ số | Kết quả |
+|---|---|
+| Tìm kiếm: đúng tài liệu và trang ở vị trí đầu (hit@1) | 39/40 |
+| Tìm kiếm: đúng tài liệu và trang trong top 3 | 40/40 |
+| Câu trả lời chứa đủ từ khóa mong đợi | 39/40 |
+| Câu trả lời trích đúng tài liệu và trang | 40/40 |
+| Câu hỏi ngoài tài liệu bị từ chối | 10/10 |
+| Câu quiz hợp lệ / yêu cầu | 24/24 |
+| Câu quiz có nguồn đúng tài liệu và trang của chủ đề | 24/24 |
+
+Hai tài liệu SQL và mạng máy tính do tác giả biên soạn cho bộ đánh giá.
+
+## Giới hạn và hướng phát triển
+
+**Giới hạn hiện tại**
+- Bộ đánh giá còn nhỏ.
+
+**Hướng phát triển**
+- OCR tiếp tục từ trang bị lỗi thay vì làm lại từ đầu; đánh giá chất lượng OCR.
+- Mở rộng bộ đánh giá với nhiều tài liệu dài hơn.
+- Dùng LLM thứ hai để kiểm tra đáp án quiz có được tài liệu hỗ trợ không.

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Mạng máy tính cơ bản</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: Arial, sans-serif; font-size: 11.5pt; line-height: 1.5; }
+  section { page-break-after: always; }
+  section:last-child { page-break-after: auto; }
+  h2 { font-size: 15pt; }
+</style>
+</head>
+<body>
+<section>
+<h2>Bài 1: Khái niệm mạng máy tính</h2>
+<p>Mạng máy tính là tập hợp các thiết bị được kết nối với nhau để trao đổi dữ liệu và chia sẻ tài nguyên như máy in, file hoặc kết nối Internet. Theo phạm vi, mạng được chia thành mạng cục bộ (LAN) trong một tòa nhà hoặc khuôn viên, và mạng diện rộng (WAN) trải rộng qua nhiều thành phố hoặc quốc gia. Internet là mạng diện rộng lớn nhất, kết nối hàng tỷ thiết bị trên toàn thế giới.</p>
+<p>Phần lớn dịch vụ trên mạng hoạt động theo mô hình khách – chủ (client – server). Máy khách gửi yêu cầu, ví dụ trình duyệt yêu cầu một trang web, còn máy chủ xử lý yêu cầu và gửi lại kết quả. Ngoài ra còn có mô hình ngang hàng (peer-to-peer), trong đó các máy vừa đóng vai trò khách vừa đóng vai trò chủ, ví dụ các ứng dụng chia sẻ file.</p>
+<p>Hai chỉ số quan trọng của một đường truyền là băng thông và độ trễ. Băng thông là lượng dữ liệu tối đa truyền được trong một giây, đo bằng bit trên giây, ví dụ 100 Mbps. Độ trễ là thời gian để một gói dữ liệu đi từ nguồn tới đích, thường đo bằng mili giây. Ứng dụng như gọi video và chơi game trực tuyến đặc biệt nhạy cảm với độ trễ.</p>
+</section>
+<section>
+<h2>Bài 2: Mô hình OSI và mô hình TCP/IP</h2>
+<p>Để các thiết bị của nhiều hãng khác nhau giao tiếp được với nhau, việc truyền dữ liệu được chia thành nhiều tầng, mỗi tầng đảm nhận một nhiệm vụ riêng. Mô hình OSI gồm 7 tầng, từ dưới lên là: tầng vật lý, tầng liên kết dữ liệu, tầng mạng, tầng giao vận, tầng phiên, tầng trình diễn và tầng ứng dụng.</p>
+<p>Trong thực tế, Internet sử dụng mô hình TCP/IP gọn hơn, gồm 4 tầng: tầng liên kết (truy cập mạng), tầng Internet, tầng giao vận và tầng ứng dụng. Tầng Internet chịu trách nhiệm đánh địa chỉ và định tuyến gói tin, với giao thức chính là IP. Tầng giao vận đảm bảo việc truyền dữ liệu giữa hai ứng dụng, với hai giao thức chính là TCP và UDP. Tầng ứng dụng chứa các giao thức mà người dùng tiếp xúc trực tiếp như HTTP, DNS và SMTP.</p>
+<p>Khi dữ liệu đi xuống qua các tầng ở máy gửi, mỗi tầng thêm phần tiêu đề của mình vào dữ liệu, quá trình này gọi là đóng gói (encapsulation). Ở máy nhận, dữ liệu đi ngược lên và từng tầng gỡ bỏ phần tiêu đề tương ứng.</p>
+</section>
+<section>
+<h2>Bài 3: Địa chỉ IP và mặt nạ mạng con</h2>
+<p>Địa chỉ IP dùng để xác định một thiết bị trên mạng. Địa chỉ IPv4 dài 32 bit, thường được viết thành bốn số thập phân từ 0 đến 255, cách nhau bởi dấu chấm, ví dụ 192.168.1.10. Do số địa chỉ IPv4 có hạn, người ta phát triển IPv6 với độ dài 128 bit, viết dưới dạng các nhóm số thập lục phân cách nhau bởi dấu hai chấm.</p>
+<p>Một số dải địa chỉ được dành riêng cho mạng nội bộ và không được dùng trực tiếp trên Internet, ví dụ 10.0.0.0/8 và 192.168.0.0/16. Địa chỉ 127.0.0.1, gọi là localhost, luôn chỉ chính máy tính đang dùng.</p>
+<p>Mặt nạ mạng con (subnet mask) cho biết phần nào của địa chỉ IP là phần mạng và phần nào là phần máy. Mặt nạ 255.255.255.0 tương đương với ký hiệu /24, nghĩa là 24 bit đầu là phần mạng và 8 bit cuối là phần máy. Một mạng /24 có 256 địa chỉ, nhưng chỉ 254 địa chỉ gán được cho thiết bị, vì địa chỉ đầu tiên là địa chỉ mạng và địa chỉ cuối cùng là địa chỉ quảng bá (broadcast).</p>
+<p>Giao thức DHCP giúp cấp địa chỉ IP tự động cho thiết bị khi tham gia mạng, nên người dùng không phải tự cấu hình địa chỉ bằng tay.</p>
+</section>
+<section>
+<h2>Bài 4: TCP, UDP và cổng</h2>
+<p>TCP là giao thức hướng kết nối: trước khi truyền dữ liệu, hai bên phải thiết lập kết nối bằng quá trình bắt tay ba bước gồm SYN, SYN-ACK và ACK. TCP đảm bảo dữ liệu đến đầy đủ và đúng thứ tự; gói nào bị mất sẽ được gửi lại. Vì vậy TCP được dùng cho web, email và truyền file, nơi không được phép mất dữ liệu.</p>
+<p>UDP là giao thức không kết nối: dữ liệu được gửi đi ngay mà không cần bắt tay, không đảm bảo thứ tự và không gửi lại gói bị mất. Đổi lại, UDP nhanh hơn và có độ trễ thấp hơn, nên được dùng cho gọi video, phát trực tiếp, game trực tuyến và truy vấn DNS, nơi tốc độ quan trọng hơn việc mất một vài gói.</p>
+<p>Một máy tính có thể chạy nhiều ứng dụng mạng cùng lúc, nên cần thêm số cổng (port) để biết dữ liệu thuộc về ứng dụng nào. Số cổng là một số 16 bit, có giá trị từ 0 đến 65535. Các cổng từ 0 đến 1023 được gọi là cổng phổ biến, dành cho các dịch vụ quen thuộc. Cặp địa chỉ IP và số cổng, ví dụ 192.168.1.10:8080, được gọi là socket.</p>
+</section>
+<section>
+<h2>Bài 5: DNS và HTTP</h2>
+<p>Con người dễ nhớ tên miền như example.com, còn máy tính cần địa chỉ IP. Hệ thống tên miền DNS làm nhiệm vụ phân giải, tức là dịch tên miền thành địa chỉ IP. DNS chủ yếu dùng cổng 53. Kết quả phân giải thường được lưu tạm (cache) trên máy để những lần truy cập sau nhanh hơn.</p>
+<p>HTTP là giao thức để trình duyệt và máy chủ web trao đổi dữ liệu, mặc định dùng cổng 80. HTTPS là HTTP được mã hóa bằng TLS, mặc định dùng cổng 443, giúp bảo vệ dữ liệu như mật khẩu khỏi bị nghe lén trên đường truyền.</p>
+<p>Mỗi yêu cầu HTTP có một phương thức. GET dùng để lấy dữ liệu, còn POST dùng để gửi dữ liệu lên máy chủ, ví dụ khi gửi biểu mẫu đăng ký. Máy chủ trả lời kèm mã trạng thái: 200 nghĩa là thành công, 404 nghĩa là không tìm thấy tài nguyên, còn 500 nghĩa là máy chủ gặp lỗi nội bộ.</p>
+<p>HTTP là giao thức không trạng thái: mỗi yêu cầu được xử lý độc lập, máy chủ không tự nhớ các yêu cầu trước đó. Để ghi nhớ người dùng, ví dụ trạng thái đăng nhập, website dùng cookie là những mẩu dữ liệu nhỏ được trình duyệt lưu lại và gửi kèm theo mỗi yêu cầu.</p>
+</section>
+<section>
+<h2>Bài 6: Thiết bị mạng và bảo mật cơ bản</h2>
+<p>Mỗi card mạng có một địa chỉ MAC dài 48 bit do nhà sản xuất gán, thường viết thành 6 cặp số thập lục phân. Switch (bộ chuyển mạch) hoạt động ở tầng liên kết dữ liệu, chuyển dữ liệu giữa các thiết bị trong cùng một mạng LAN dựa trên địa chỉ MAC. Router (bộ định tuyến) hoạt động ở tầng mạng, chuyển gói tin giữa các mạng khác nhau dựa trên địa chỉ IP và chọn đường đi cho gói tin.</p>
+<p>Router gia đình thường dùng kỹ thuật NAT để nhiều thiết bị trong mạng nội bộ dùng chung một địa chỉ IP công cộng khi truy cập Internet.</p>
+<p>Tường lửa (firewall) kiểm soát lưu lượng vào và ra dựa trên các quy tắc, ví dụ chặn mọi kết nối đến cổng không được phép. Tường lửa có thể là phần mềm cài trên máy hoặc thiết bị phần cứng riêng.</p>
+<p>Một số nguyên tắc bảo mật cơ bản: dùng mật khẩu mạnh và khác nhau cho từng dịch vụ, ưu tiên các trang dùng HTTPS, cập nhật phần mềm thường xuyên và cẩn thận với các mạng Wi-Fi công cộng không đặt mật khẩu.</p>
+</section>
+</body>
+</html>

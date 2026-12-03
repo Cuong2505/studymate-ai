@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+.env
+studymate.db
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/faiss_index/
+.pytest_cache/
+storage/pytest_tmp/
+storage/eval_tmp/
+.claude/
+CLAUDE.md
+docs/MASTER_PROMPT.md

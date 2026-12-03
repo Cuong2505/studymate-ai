@@ -1,0 +1,73 @@
+{
+  "documents": [
+    "evaluation/data/python_co_ban.pdf",
+    "evaluation/data/sql_co_ban.pdf",
+    "evaluation/data/mang_may_tinh.pdf"
+  ],
+  "answerable": [
+    {"doc": "python_co_ban.pdf", "page": 1, "question": "Hàm nào cho biết kiểu của một giá trị trong Python?", "keywords": ["type"]},
+    {"doc": "python_co_ban.pdf", "page": 1, "question": "List trong Python được viết trong loại ngoặc nào?", "keywords": ["vuông"]},
+    {"doc": "python_co_ban.pdf", "page": 1, "question": "Dictionary trong Python được viết trong loại ngoặc nào?", "keywords": ["nhọn"]},
+    {"doc": "python_co_ban.pdf", "page": 1, "question": "Kiểu bool có những giá trị nào?", "keywords": ["true", "false"]},
+    {"doc": "python_co_ban.pdf", "page": 2, "question": "Python dùng những từ khóa nào cho cấu trúc điều kiện?", "keywords": ["if", "elif", "else"]},
+    {"doc": "python_co_ban.pdf", "page": 2, "question": "Trong Python, khi so sánh bằng phải dùng ký hiệu gì?", "keywords": ["=="]},
+    {"doc": "python_co_ban.pdf", "page": 2, "question": "Nên dùng bao nhiêu dấu cách cho mỗi cấp thụt lề trong Python?", "keywords": ["4"]},
+    {"doc": "python_co_ban.pdf", "page": 2, "question": "Thụt lề không nhất quán thì Python báo lỗi gì?", "keywords": ["indentationerror"]},
+    {"doc": "python_co_ban.pdf", "page": 3, "question": "range(5) tạo ra những số nào?", "keywords": ["0", "4"]},
+    {"doc": "python_co_ban.pdf", "page": 3, "question": "Từ khóa continue trong vòng lặp làm gì?", "keywords": ["bỏ qua"]},
+    {"doc": "python_co_ban.pdf", "page": 3, "question": "Phương thức nào lấy cả khóa và giá trị khi duyệt dictionary?", "keywords": ["items"]},
+    {"doc": "python_co_ban.pdf", "page": 3, "question": "Vòng lặp while lặp lại khi nào?", "keywords": ["điều kiện"]},
+    {"doc": "python_co_ban.pdf", "page": 4, "question": "Hàm Python không có return trả về giá trị gì?", "keywords": ["none"]},
+    {"doc": "python_co_ban.pdf", "page": 4, "question": "Dùng từ khóa nào để định nghĩa hàm trong Python?", "keywords": ["def"]},
+    {"doc": "python_co_ban.pdf", "page": 4, "question": "Gọi luy_thua(5) thì kết quả là bao nhiêu?", "keywords": ["25"]},
+    {"doc": "python_co_ban.pdf", "page": 4, "question": "Biến tạo bên trong hàm được gọi là gì?", "keywords": ["cục bộ"]},
+
+    {"doc": "sql_co_ban.pdf", "page": 1, "question": "SQLite lưu toàn bộ cơ sở dữ liệu ở đâu?", "keywords": ["file"]},
+    {"doc": "sql_co_ban.pdf", "page": 1, "question": "Trong mô hình quan hệ, mỗi hàng của bảng còn được gọi là gì?", "keywords": ["bản ghi"]},
+    {"doc": "sql_co_ban.pdf", "page": 2, "question": "Khóa chính trong cơ sở dữ liệu phải thỏa mãn những điều kiện gì?", "keywords": ["trùng", "null"]},
+    {"doc": "sql_co_ban.pdf", "page": 2, "question": "Quan hệ nhiều-nhiều giữa hai bảng cần thêm gì?", "keywords": ["trung gian"]},
+    {"doc": "sql_co_ban.pdf", "page": 3, "question": "Trong toán tử LIKE, ký tự % có ý nghĩa gì?", "keywords": ["chuỗi"]},
+    {"doc": "sql_co_ban.pdf", "page": 3, "question": "Muốn sắp xếp kết quả truy vấn giảm dần thì dùng từ khóa nào?", "keywords": ["desc"]},
+    {"doc": "sql_co_ban.pdf", "page": 4, "question": "Điều gì xảy ra nếu chạy lệnh UPDATE mà quên mệnh đề WHERE?", "keywords": ["tất cả"]},
+    {"doc": "sql_co_ban.pdf", "page": 4, "question": "Lệnh nào hủy bỏ các thay đổi chưa được xác nhận của một giao dịch?", "keywords": ["rollback"]},
+    {"doc": "sql_co_ban.pdf", "page": 5, "question": "COUNT(*) khác COUNT(tên_cột) như thế nào?", "keywords": ["null"]},
+    {"doc": "sql_co_ban.pdf", "page": 5, "question": "HAVING khác WHERE ở điểm nào?", "keywords": ["gộp"]},
+    {"doc": "sql_co_ban.pdf", "page": 6, "question": "LEFT JOIN xử lý thế nào với hàng của bảng trái không có hàng khớp?", "keywords": ["null"]},
+    {"doc": "sql_co_ban.pdf", "page": 6, "question": "Nhược điểm của chỉ mục (index) trong cơ sở dữ liệu là gì?", "keywords": ["chậm"]},
+
+    {"doc": "mang_may_tinh.pdf", "page": 1, "question": "Băng thông của đường truyền mạng được đo bằng đơn vị gì?", "keywords": ["bit"]},
+    {"doc": "mang_may_tinh.pdf", "page": 1, "question": "Mô hình ngang hàng (peer-to-peer) khác mô hình khách – chủ thế nào?", "keywords": ["khách", "chủ"]},
+    {"doc": "mang_may_tinh.pdf", "page": 2, "question": "Mô hình OSI có bao nhiêu tầng?", "keywords": ["7"]},
+    {"doc": "mang_may_tinh.pdf", "page": 2, "question": "Mô hình TCP/IP gồm những tầng nào?", "keywords": ["liên kết", "internet", "giao vận", "ứng dụng"]},
+    {"doc": "mang_may_tinh.pdf", "page": 3, "question": "Địa chỉ IPv4 dài bao nhiêu bit?", "keywords": ["32"]},
+    {"doc": "mang_may_tinh.pdf", "page": 3, "question": "Một mạng /24 gán được cho bao nhiêu thiết bị?", "keywords": ["254"]},
+    {"doc": "mang_may_tinh.pdf", "page": 4, "question": "Quá trình bắt tay ba bước của TCP gồm những bước nào?", "keywords": ["syn", "ack"]},
+    {"doc": "mang_may_tinh.pdf", "page": 4, "question": "Số cổng (port) có giá trị trong khoảng nào?", "keywords": ["0", "65535"]},
+    {"doc": "mang_may_tinh.pdf", "page": 5, "question": "HTTPS mặc định dùng cổng nào?", "keywords": ["443"]},
+    {"doc": "mang_may_tinh.pdf", "page": 5, "question": "Mã trạng thái HTTP 404 có nghĩa là gì?", "keywords": ["không tìm thấy"]},
+    {"doc": "mang_may_tinh.pdf", "page": 6, "question": "Switch chuyển dữ liệu dựa trên loại địa chỉ nào?", "keywords": ["mac"]},
+    {"doc": "mang_may_tinh.pdf", "page": 6, "question": "NAT trên router gia đình dùng để làm gì?", "keywords": ["ip công cộng"]}
+  ],
+  "unanswerable": [
+    "Thủ đô của nước Pháp là gì?",
+    "Làm sao kết nối Python với cơ sở dữ liệu MySQL?",
+    "Lớp (class) trong Python dùng để làm gì?",
+    "Cách xử lý ngoại lệ bằng try except như thế nào?",
+    "Python được phát hành lần đầu vào năm nào?",
+    "FULL OUTER JOIN trong SQL trả về những hàng nào?",
+    "Lệnh ALTER TABLE dùng để làm gì?",
+    "Dạng chuẩn thứ ba (3NF) yêu cầu điều gì?",
+    "Giao thức FTP mặc định dùng cổng nào?",
+    "Chuẩn Wi-Fi 6 có tốc độ tối đa là bao nhiêu?"
+  ],
+  "quiz_topics": [
+    {"doc": "python_co_ban.pdf", "topic": "Biến và kiểu dữ liệu", "pages": [1]},
+    {"doc": "python_co_ban.pdf", "topic": "Vòng lặp", "pages": [3]},
+    {"doc": "sql_co_ban.pdf", "topic": "Khóa chính và khóa ngoại", "pages": [2]},
+    {"doc": "sql_co_ban.pdf", "topic": "Hàm gộp và GROUP BY", "pages": [5]},
+    {"doc": "mang_may_tinh.pdf", "topic": "Địa chỉ IP và mặt nạ mạng con", "pages": [3]},
+    {"doc": "mang_may_tinh.pdf", "topic": "TCP, UDP và cổng", "pages": [4]}
+  ],
+  "quiz_questions_per_topic": 4,
+  "quiz_difficulty": "trung_binh"
+}
