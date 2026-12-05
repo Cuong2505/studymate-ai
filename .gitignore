@@ -7,7 +7,7 @@ storage/uploads/*
 !storage/uploads/.gitkeep
 storage/faiss_index/
 .pytest_cache/
-storage/pytest_tmp/
+.pytest_tmp/
 storage/eval_tmp/
 .claude/
 CLAUDE.md
