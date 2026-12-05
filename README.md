@@ -1,10 +1,13 @@
 # StudyMate AI
 
 [![Tests](https://github.com/Cuong2505/studymate-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/Cuong2505/studymate-ai/actions/workflows/tests.yml)
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://studymate-ai-demo.streamlit.app)
 
 **English** | [Tiếng Việt](README.vi.md)
 
 A personalized study assistant: upload PDF documents, ask questions and get answers with cited sources, generate multiple-choice quizzes, get scored, track progress per topic and receive review suggestions.
+
+**Live demo:** [studymate-ai-demo.streamlit.app](https://studymate-ai-demo.streamlit.app), running in demo mode (3 sample documents, 10 questions and 2 quiz generations per session). If nobody has opened it for a while, it may take a moment to wake up.
 
 The interface and the sample documents are in Vietnamese.
 

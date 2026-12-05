@@ -1,10 +1,13 @@
 # StudyMate AI
 
 [![Tests](https://github.com/Cuong2505/studymate-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/Cuong2505/studymate-ai/actions/workflows/tests.yml)
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://studymate-ai-demo.streamlit.app)
 
 [English](README.md) | **Tiếng Việt**
 
 Hệ thống học tập cá nhân hóa: tải tài liệu PDF, hỏi đáp có trích nguồn, sinh quiz trắc nghiệm, chấm điểm, theo dõi tiến độ theo chủ đề và gợi ý ôn tập.
+
+**Dùng thử:** [studymate-ai-demo.streamlit.app](https://studymate-ai-demo.streamlit.app), chạy ở chế độ demo (3 tài liệu mẫu, mỗi phiên hỏi 10 câu và tạo quiz 2 lần). Nếu lâu không có người mở, app cần một lúc để khởi động lại.
 
 ![Demo: hỏi đáp có trích nguồn, làm quiz, xem tiến độ](screenshots/demo.gif)
 
