@@ -29,7 +29,7 @@ def get_gemini_client():
     load_env()
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
-        raise ApiKeyError("Chưa có GEMINI_API_KEY. Hãy thêm khóa vào file .env.")
+        raise ApiKeyError("Chưa có GEMINI_API_KEY. Hãy thêm khóa vào file .env (hoặc ô Secrets trên Streamlit Cloud).")
     from google import genai
 
     return genai.Client(api_key=api_key)

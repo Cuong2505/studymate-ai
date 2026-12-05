@@ -157,15 +157,24 @@ python -m streamlit run streamlit_app.py
 
 Open http://localhost:8501. The `studymate.db` database and its tables are created automatically. With no PDFs yet, click **✨ Dùng 3 tài liệu mẫu** (use 3 sample documents) on the Overview tab. The `samples/` folder has 2 more PDFs (Data structures, Machine learning basics) to try uploading.
 
+**Demo mode** (for the public demo): create `.streamlit/secrets.toml` (already in `.gitignore`), or paste the same lines into the Secrets box on Streamlit Community Cloud:
+
+```toml
+GEMINI_API_KEY = "your key"
+STUDYMATE_DEMO = true
+```
+
+The app then loads the 3 sample documents by itself, hides PDF upload and document deletion, and allows 10 questions and 2 quiz generations per session. The Gemini key is read from `st.secrets`, so no `.env` is needed.
+
 ## Testing and evaluation
 
-**Automated tests** (69 tests, no API calls: Gemini is replaced with fakes), also run by GitHub Actions on every push:
+**Automated tests** (75 tests, no API calls: Gemini is replaced with fakes), also run by GitHub Actions on every push:
 
 ```powershell
 python -m pytest
 ```
 
-They cover: PDF validation and text extraction, OCR of scanned pages (batching, retries, model fallback), chunking, duplicate blocking, database upgrades, the FAISS ID ↔ chunk mapping, search, Q&A and citations, refusing when information is missing, quiz question validation, scoring, deleting a document with its related data, mastery levels, and suggestions changing with new results.
+They cover: PDF validation and text extraction, OCR of scanned pages (batching, retries, model fallback), chunking, duplicate blocking, database upgrades, the FAISS ID ↔ chunk mapping, search, Q&A and citations, refusing when information is missing, quiz question validation, scoring, deleting a document with its related data, mastery levels, suggestions changing with new results, and demo mode (the UI run with Streamlit's AppTest: sample loading, hidden upload and delete, per-session limits).
 
 **Evaluation with real Gemini** in `evaluation/`: 3 documents (Python, SQL, computer networks; 16 pages, 25 chunks) in one shared FAISS index, 40 questions with expected answers, 10 questions not covered by the documents (including near-topic ones such as FULL OUTER JOIN, 3NF, FTP port), and quizzes for 6 topics:
 

@@ -90,6 +90,12 @@ def index_document(db: Session, document_id: int, embed_fn: EmbedFn = gemini_emb
     return len(ids)
 
 
+def indexed_ids(path=None) -> set[int]:
+    """ID của các chunk đã có vector trong FAISS."""
+    index = load_index(path)  # giữ biến này: id_map nằm trong index, index bị giải phóng thì id_map hỏng
+    return set(faiss.vector_to_array(index.id_map).tolist())
+
+
 def remove_vectors(chunk_ids: list[int], path=None) -> None:
     """Xóa vector của các chunk khỏi FAISS (dùng khi xóa tài liệu)."""
     path = path or INDEX_PATH
