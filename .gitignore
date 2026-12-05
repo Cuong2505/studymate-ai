@@ -9,6 +9,3 @@ storage/faiss_index/
 .pytest_cache/
 .pytest_tmp/
 storage/eval_tmp/
-.claude/
-CLAUDE.md
-docs/MASTER_PROMPT.md
