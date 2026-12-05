@@ -1,4 +1,5 @@
 import hashlib
+import threading
 from pathlib import Path
 
 from sqlalchemy import create_engine, inspect, text
@@ -43,10 +44,18 @@ def upgrade_db(bind) -> None:
                 )
 
 
+_init_lock = threading.Lock()
+
+
 def init_db():
-    """Tạo các bảng nếu chưa có và nâng cấp bảng cũ."""
+    """Tạo các bảng nếu chưa có và nâng cấp bảng cũ.
+
+    Có khóa vì nhiều phiên Streamlit có thể gọi cùng lúc trên database mới (ví dụ ngay sau khi deploy):
+    hai luồng cùng thấy bảng chưa có rồi cùng tạo thì SQLite báo "table already exists".
+    """
     from app import models  # noqa: F401  (cần import để Base biết các bảng)
 
-    Base.metadata.create_all(bind=engine)
-    upgrade_db(engine)
+    with _init_lock:
+        Base.metadata.create_all(bind=engine)
+        upgrade_db(engine)
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
