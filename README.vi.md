@@ -170,13 +170,13 @@ Khi bật, ứng dụng tự nạp 3 tài liệu mẫu, ẩn chức năng tải 
 
 ## Kiểm thử và đánh giá
 
-**Kiểm thử tự động** (75 test, không gọi API, Gemini được thay bằng hàm giả), GitHub Actions chạy lại mỗi lần push:
+**Kiểm thử tự động** (76 test, không gọi API, Gemini được thay bằng hàm giả), GitHub Actions chạy lại mỗi lần push:
 
 ```powershell
 python -m pytest
 ```
 
-Bao gồm: kiểm tra và trích chữ PDF, OCR trang scan (chia lô, thử lại, đổi model), chia đoạn, chặn tải trùng, nâng cấp database, ánh xạ ID FAISS ↔ chunk, tìm kiếm, hỏi đáp và trích nguồn, từ chối khi thiếu thông tin, kiểm tra câu hỏi quiz, chấm điểm, xóa tài liệu kèm dữ liệu liên quan, phân loại mức độ, gợi ý thay đổi theo kết quả mới, và chế độ demo (chạy giao diện bằng AppTest của Streamlit: tự nạp tài liệu mẫu, ẩn tải lên và xóa, giới hạn lượt mỗi phiên).
+Bao gồm: kiểm tra và trích chữ PDF, OCR trang scan (chia lô, thử lại, đổi model), chia đoạn, chặn tải trùng, tạo và nâng cấp database (kể cả khi nhiều phiên mở cùng lúc), ánh xạ ID FAISS ↔ chunk, tìm kiếm, hỏi đáp và trích nguồn, từ chối khi thiếu thông tin, kiểm tra câu hỏi quiz, chấm điểm, xóa tài liệu kèm dữ liệu liên quan, phân loại mức độ, gợi ý thay đổi theo kết quả mới, và chế độ demo (chạy giao diện bằng AppTest của Streamlit: tự nạp tài liệu mẫu, ẩn tải lên và xóa, giới hạn lượt mỗi phiên).
 
 **Đánh giá với Gemini thật** trong `evaluation/`: 3 tài liệu (Python, SQL, mạng máy tính; 16 trang, 25 đoạn) nằm chung một chỉ mục FAISS, 40 câu hỏi có đáp án, 10 câu hỏi ngoài tài liệu (gồm cả câu gần chủ đề như FULL OUTER JOIN, 3NF, cổng FTP), quiz cho 6 chủ đề:
 

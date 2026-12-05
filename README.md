@@ -172,13 +172,13 @@ The app then loads the 3 sample documents by itself, hides PDF upload and docume
 
 ## Testing and evaluation
 
-**Automated tests** (75 tests, no API calls: Gemini is replaced with fakes), also run by GitHub Actions on every push:
+**Automated tests** (76 tests, no API calls: Gemini is replaced with fakes), also run by GitHub Actions on every push:
 
 ```powershell
 python -m pytest
 ```
 
-They cover: PDF validation and text extraction, OCR of scanned pages (batching, retries, model fallback), chunking, duplicate blocking, database upgrades, the FAISS ID ↔ chunk mapping, search, Q&A and citations, refusing when information is missing, quiz question validation, scoring, deleting a document with its related data, mastery levels, suggestions changing with new results, and demo mode (the UI run with Streamlit's AppTest: sample loading, hidden upload and delete, per-session limits).
+They cover: PDF validation and text extraction, OCR of scanned pages (batching, retries, model fallback), chunking, duplicate blocking, database creation (also when several sessions start at once) and upgrades, the FAISS ID ↔ chunk mapping, search, Q&A and citations, refusing when information is missing, quiz question validation, scoring, deleting a document with its related data, mastery levels, suggestions changing with new results, and demo mode (the UI run with Streamlit's AppTest: sample loading, hidden upload and delete, per-session limits).
 
 **Evaluation with real Gemini** in `evaluation/`: 3 documents (Python, SQL, computer networks; 16 pages, 25 chunks) in one shared FAISS index, 40 questions with expected answers, 10 questions not covered by the documents (including near-topic ones such as FULL OUTER JOIN, 3NF, FTP port), and quizzes for 6 topics:
 
