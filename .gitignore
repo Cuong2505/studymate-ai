@@ -9,3 +9,4 @@ storage/faiss_index/
 .pytest_cache/
 .pytest_tmp/
 storage/eval_tmp/
+.streamlit/secrets.toml

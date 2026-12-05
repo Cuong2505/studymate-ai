@@ -1,3 +1,5 @@
+import os
+import threading
 from datetime import timezone
 
 import altair as alt
@@ -5,7 +7,7 @@ import pandas as pd
 import streamlit as st
 
 from app.analytics_service import LEVELS, MIN_ANSWERS, RECENT_ANSWERS, score_history, topic_progress
-from app.database import BASE_DIR, SessionLocal, init_db
+from app.database import BASE_DIR, SessionLocal, file_sha256, init_db
 from app.document_service import (
     DocumentError,
     delete_document,
@@ -13,7 +15,7 @@ from app.document_service import (
     list_documents,
     process_pdf,
 )
-from app.embedding_service import EmbeddingError, index_document
+from app.embedding_service import EmbeddingError, index_document, indexed_ids
 from app.models import Question, QuizAttempt
 from app.quiz_service import (
     DIFFICULTIES,
@@ -28,6 +30,24 @@ from app.quiz_service import (
 from app.rag_service import RagError, answer_question
 
 st.set_page_config(page_title="StudyMate AI", page_icon="📚", layout="wide")
+
+
+def read_secret(name: str):
+    """Đọc st.secrets (ô Secrets trên Streamlit Cloud hoặc file .streamlit/secrets.toml).
+
+    Không có file secrets thì trả về None, khi đó khóa vẫn lấy từ .env như cũ.
+    """
+    return st.secrets.get(name) if st.secrets.load_if_toml_exists() else None
+
+
+api_key = read_secret("GEMINI_API_KEY")
+if api_key:
+    os.environ.setdefault("GEMINI_API_KEY", str(api_key))
+# Bản demo công khai: STUDYMATE_DEMO = true trong secrets (hoặc biến môi trường STUDYMATE_DEMO=1).
+DEMO = str(read_secret("STUDYMATE_DEMO") or os.environ.get("STUDYMATE_DEMO", "")).lower() in ("1", "true")
+DEMO_LIMITS = {"questions": 10, "quizzes": 2}  # số lượt mỗi phiên ở bản demo
+REPO_URL = "https://github.com/Cuong2505/studymate-ai"
+
 init_db()
 
 SAMPLE_DIR = BASE_DIR / "evaluation" / "data"  # tài liệu mẫu đi kèm dự án
@@ -88,10 +108,55 @@ def flash(message: str, kind: str = "success"):
     st.session_state.flash = (kind, message)
 
 
+@st.cache_resource
+def shared_lock() -> threading.Lock:
+    """Khóa dùng chung cho mọi phiên đang mở, để hai người bấm cùng lúc không thêm trùng dữ liệu."""
+    return threading.Lock()
+
+
+def quota_left(kind: str) -> int | None:
+    """Số lượt còn lại của phiên này ở bản demo; None khi không phải bản demo (không giới hạn)."""
+    if not DEMO:
+        return None
+    return DEMO_LIMITS[kind] - st.session_state.get(f"used_{kind}", 0)
+
+
+def use_quota(kind: str):
+    if DEMO:
+        st.session_state[f"used_{kind}"] = st.session_state.get(f"used_{kind}", 0) + 1
+
+
+def quota_message(place, kind: str, unit: str):
+    """Hiện số lượt còn lại; hết lượt thì hiện cảnh báo (nút đã bị khóa nên bấm không có tác dụng)."""
+    left, limit = quota_left(kind), DEMO_LIMITS[kind]
+    if left:
+        place.caption(f"Bản demo: còn {left}/{limit} {unit} trong phiên này.")
+    else:
+        place.warning(f"Bạn đã dùng hết {limit} {unit} của phiên demo này.")
+
+
+def prepare_demo():
+    """Bản demo: thêm tài liệu mẫu còn thiếu và tạo embedding cho tài liệu chưa có trong FAISS.
+
+    Ổ đĩa trên Streamlit Cloud bị xóa khi ứng dụng khởi động lại, nên người xem đầu tiên
+    sau mỗi lần khởi động sẽ nạp lại tài liệu mẫu. Lần tạo embedding trước bị lỗi thì lần sau làm lại.
+    """
+    with shared_lock(), SessionLocal() as db:
+        known = {d.file_hash for d in list_documents(db)}
+        for path in sorted(SAMPLE_DIR.glob("*.pdf")):
+            data = path.read_bytes()
+            if file_sha256(data) not in known:
+                process_pdf(db, path.name, data)
+        indexed = indexed_ids()
+        for doc in list_documents(db):
+            if any(chunk.id not in indexed for chunk in doc.chunks):
+                index_document(db, doc.id)
+
+
 def load_samples():
     """Thêm các PDF mẫu trong evaluation/data (bỏ qua file đã có)."""
     added, skipped, failed = [], [], []
-    with st.spinner("Đang xử lý tài liệu mẫu và tạo embedding..."):
+    with st.spinner("Đang xử lý tài liệu mẫu và tạo embedding..."), shared_lock():
         for path in sorted(SAMPLE_DIR.glob("*.pdf")):
             with SessionLocal() as db:
                 try:
@@ -128,6 +193,20 @@ st.markdown(
 <span class="chip">📝 Quiz tự kiểm tra</span><span class="chip">📈 Gợi ý ôn tập</span></div>""",
     unsafe_allow_html=True,
 )
+if DEMO:
+    st.info(
+        f"**Bản demo:** dùng 3 tài liệu mẫu có sẵn, không tải PDF lên. Mỗi phiên được hỏi "
+        f"{DEMO_LIMITS['questions']} câu và tạo quiz {DEMO_LIMITS['quizzes']} lần. Lịch sử làm bài dùng chung "
+        f"cho mọi người xem và mất khi ứng dụng khởi động lại. Mã nguồn và cách chạy bản đầy đủ: [GitHub]({REPO_URL}).",
+        icon="🧪",
+    )
+    if not st.session_state.get("demo_ready"):  # mỗi phiên kiểm tra một lần
+        with st.spinner("Đang chuẩn bị tài liệu mẫu cho bản demo..."):
+            try:
+                prepare_demo()
+            except (DocumentError, EmbeddingError) as exc:
+                st.warning(f"Chưa chuẩn bị xong tài liệu mẫu, hãy tải lại trang sau ít phút. {exc}")
+        st.session_state.demo_ready = True
 if "flash" in st.session_state:
     kind, message = st.session_state.pop("flash")
     getattr(st, kind)(message)
@@ -184,9 +263,11 @@ with tab_home:
     if not documents:
         with st.container(border=True):
             st.subheader("👋 Bắt đầu trong 3 bước")
+            first_step = "Dùng tài liệu mẫu bên dưới." if DEMO else (
+                "Tải PDF ở tab <b>📄 Tài liệu</b>, hoặc dùng tài liệu mẫu bên dưới."
+            )
             st.markdown(
-                """<div class="step"><b class="num">1</b><div>Tải PDF ở tab <b>📄 Tài liệu</b>,
-hoặc dùng tài liệu mẫu bên dưới.</div></div>
+                f"""<div class="step"><b class="num">1</b><div>{first_step}</div></div>
 <div class="step"><b class="num">2</b><div>Hỏi bất kỳ điều gì trong tài liệu ở tab <b>💬 Hỏi đáp</b>,
 câu trả lời kèm trang nguồn.</div></div>
 <div class="step"><b class="num">3</b><div>Làm quiz ở tab <b>📝 Quiz</b>, quay lại đây xem tiến độ
@@ -280,15 +361,21 @@ def remove_document(doc_id: int, filename: str):
 
 
 with tab_docs:
-    with st.container(border=True):
-        st.subheader("Tải tài liệu mới")
-        uploaded = st.file_uploader("Chọn file PDF", type=["pdf"])
-        b1, b2, _ = st.columns([1, 1, 3])
-        with b1:
-            if st.button("Xử lý tài liệu", type="primary", disabled=uploaded is None, width="stretch"):
-                upload_document(uploaded)
-        with b2:
-            sample_button("sample_docs")
+    if DEMO:
+        st.info(
+            "Bản demo không cho tải PDF lên hay xóa tài liệu. Muốn dùng tài liệu của bạn, "
+            f"hãy chạy ứng dụng trên máy theo hướng dẫn ở [GitHub]({REPO_URL})."
+        )
+    else:
+        with st.container(border=True):
+            st.subheader("Tải tài liệu mới")
+            uploaded = st.file_uploader("Chọn file PDF", type=["pdf"])
+            b1, b2, _ = st.columns([1, 1, 3])
+            with b1:
+                if st.button("Xử lý tài liệu", type="primary", disabled=uploaded is None, width="stretch"):
+                    upload_document(uploaded)
+            with b2:
+                sample_button("sample_docs")
 
     st.subheader("Thư viện tài liệu")
     with SessionLocal() as db:
@@ -302,11 +389,12 @@ with tab_docs:
                 info.caption(
                     f"{doc.page_count} trang · {doc.chunk_count} đoạn · tải lúc {local_time(doc.created_at)}"
                 )
-                with action.popover("🗑️ Xóa", width="stretch"):
-                    st.markdown(f"Xóa **{doc.filename}**?")
-                    st.caption("Chủ đề, câu hỏi và lịch sử làm bài của tài liệu này cũng bị xóa. Không hoàn tác được.")
-                    if st.button("Xóa vĩnh viễn", key=f"delete_{doc.id}", type="primary"):
-                        remove_document(doc.id, doc.filename)
+                if not DEMO:
+                    with action.popover("🗑️ Xóa", width="stretch"):
+                        st.markdown(f"Xóa **{doc.filename}**?")
+                        st.caption("Chủ đề, câu hỏi và lịch sử làm bài của tài liệu này cũng bị xóa. Không hoàn tác được.")
+                        if st.button("Xóa vĩnh viễn", key=f"delete_{doc.id}", type="primary"):
+                            remove_document(doc.id, doc.filename)
                 with st.expander("Xem nội dung"):
                     for chunk in get_chunks(db, doc.id):
                         st.markdown(f"**Trang {chunk.page_number} · đoạn {chunk.chunk_index}**")
@@ -322,6 +410,7 @@ def show_answer(question):
             except (EmbeddingError, RagError) as exc:
                 st.error(str(exc))
                 return
+    use_quota("questions")
     with st.chat_message("user"):
         st.markdown(question)
     with st.chat_message("assistant", avatar="📚"):
@@ -341,11 +430,15 @@ def show_answer(question):
 with tab_qa:
     st.subheader("Hỏi đáp tài liệu")
     st.caption("Câu trả lời chỉ dựa trên tài liệu đã tải và ghi rõ trang nguồn.")
+    left = quota_left("questions")
     with st.form("qa_form"):
         question = st.text_input("Câu hỏi", placeholder="Ví dụ: Vòng lặp for dùng để làm gì?")
-        asked = st.form_submit_button("Hỏi", type="primary")
-    if asked and question.strip():
+        asked = st.form_submit_button("Hỏi", type="primary", disabled=left == 0)
+    quota_note = st.empty()  # điền sau khi trả lời để số lượt còn lại luôn đúng
+    if asked and question.strip() and left != 0:
         show_answer(question)
+    if DEMO:
+        quota_message(quota_note, "questions", "câu hỏi")
 
 
 # ---------------- Quiz ----------------
@@ -369,7 +462,8 @@ def quiz_setup(db):
     if not topics:
         st.info("Tài liệu này chưa có chủ đề.")
         if st.button("Gợi ý chủ đề bằng AI", type="primary"):
-            with st.spinner("AI đang đọc tài liệu và tìm chủ đề..."):
+            # Có khóa: người bấm sau chờ người bấm trước xong rồi dùng lại chủ đề đã có, không gọi AI lần nữa.
+            with st.spinner("AI đang đọc tài liệu và tìm chủ đề..."), shared_lock():
                 try:
                     suggest_topics(db, doc_id)
                     st.rerun()
@@ -382,13 +476,17 @@ def quiz_setup(db):
     col1, col2 = st.columns(2)
     num = col1.slider("Số câu hỏi", 1, MAX_QUESTIONS, 5)
     difficulty = col2.selectbox("Độ khó", list(DIFFICULTIES), format_func=DIFFICULTIES.get)
-    if st.button("Tạo quiz", type="primary"):
+    left = quota_left("quizzes")
+    if DEMO:
+        quota_message(st, "quizzes", "lần tạo quiz")
+    if st.button("Tạo quiz", type="primary", disabled=left == 0) and left != 0:
         with st.spinner("AI đang soạn câu hỏi và hệ thống đang kiểm tra từng câu..."):
             try:
                 saved, rejected = generate_quiz(db, topic_id, num, difficulty)
             except QuizError as exc:
                 st.error(str(exc))
                 return
+        use_quota("quizzes")
         st.session_state.quiz_ids = [q.id for q in saved]
         st.session_state.quiz_rejected = rejected
         st.session_state.pop("attempt_id", None)

@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import pytest
 
 from app import config, embedding_service
-from app.embedding_service import EMBEDDING_DIM, EmbeddingError, index_document, load_index, search
+from app.embedding_service import EMBEDDING_DIM, EmbeddingError, index_document, indexed_ids, load_index, search
 
 # Các fixture db, index_path, fake_embed, add_document nằm trong tests/conftest.py
 
@@ -41,6 +41,14 @@ def test_index_is_saved_to_disk(db, index_path, fake_embed, add_document):
     index_document(db, doc.id, embed_fn=fake_embed, path=index_path)
     assert index_path.exists()
     assert load_index(index_path).ntotal == 2  # đọc lại từ file vẫn đủ vector
+
+
+def test_indexed_ids_lists_chunks_in_faiss(db, index_path, fake_embed, add_document):
+    assert indexed_ids(index_path) == set()
+    doc = add_document("a.pdf", ["mot", "hai"])
+    add_document("b.pdf", ["ba"])  # chưa tạo embedding
+    index_document(db, doc.id, embed_fn=fake_embed, path=index_path)
+    assert indexed_ids(index_path) == {c.id for c in doc.chunks}
 
 
 def test_search_skips_chunks_deleted_from_database(db, index_path, fake_embed, add_document):
