@@ -44,6 +44,8 @@ The Streamlit app has 4 tabs:
 
 **Scanned PDFs (experimental):** pages without a text layer are sent to Gemini for OCR, 10 pages per call, with retries and a fallback model when Google is overloaded.
 
+**Tables and figures:** pages with a large image or at least 4 lines of numbers are sent to Gemini (the chat model by default, 3 pages per call, high image resolution, deeper thinking). Tables become markdown and figures are described (labels, legend, values read from the chart). The result is saved as extra chunks on the same page, so answers still cite the right page. It can be turned off when uploading; scanned pages are not sent again. `gemini-3.5-flash` reads more values from charts, but its free tier allows only 20 requests a day.
+
 ## Tech stack
 
 | Component | Technology |
@@ -85,6 +87,7 @@ flowchart LR
 | `app/config.py` | Reads `.env`, creates the Gemini client |
 | `app/document_service.py` | Validation, text extraction, chunking, saving, duplicate blocking, deletion |
 | `app/ocr_service.py` | Reads scanned pages with Gemini |
+| `app/visual_service.py` | Finds pages with tables or figures and has Gemini read them |
 | `app/embedding_service.py` | Creates embeddings, saves/loads FAISS, search |
 | `app/rag_service.py` | Q&A with cited sources |
 | `app/quiz_service.py` | Topic suggestion, question generation and validation, scoring |
@@ -116,6 +119,7 @@ Progress is computed from `user_answers` every time it is shown, not stored in a
 ```mermaid
 flowchart LR
     A[PDF] --> B[Extract text per page] --> C[Chunks of 1000 characters,<br/>200 overlap] --> D[Gemini embeddings] --> E[(FAISS)]
+    A --> V[Pages with tables or figures:<br/>Gemini reads the page image] --> D
     Q[Question] --> F[Embed the question] --> G[Find the 5 nearest chunks] --> H[LLM answers<br/>only from those chunks] --> I[Answer + sources]
     E --> G
 ```
@@ -155,6 +159,7 @@ Open `.env` and fill in `GEMINI_API_KEY`. Do not commit `.env`.
 | `GEMINI_EMBEDDING_MODEL` | No | `gemini-embedding-001` |
 | `GEMINI_CHAT_MODEL` | No | `gemini-3.5-flash-lite` |
 | `GEMINI_OCR_MODEL` | No | same as `GEMINI_CHAT_MODEL` (fallback: `gemini-3.5-flash`) |
+| `GEMINI_VISUAL_MODEL` | No | same as `GEMINI_CHAT_MODEL` (fallback: `gemini-3.5-flash`) |
 
 ## Running the app
 
@@ -175,13 +180,13 @@ The app then loads the 3 sample documents by itself, hides PDF upload and docume
 
 ## Testing and evaluation
 
-**Automated tests** (79 tests, no API calls: Gemini is replaced with fakes), also run by GitHub Actions on every push:
+**Automated tests** (90 tests, no API calls: Gemini is replaced with fakes), also run by GitHub Actions on every push:
 
 ```powershell
 python -m pytest
 ```
 
-They cover: PDF validation and text extraction, OCR of scanned pages (batching, retries, model fallback), chunking, duplicate blocking, database creation (also when several sessions start at once) and upgrades, the FAISS ID ↔ chunk mapping, search, Q&A and citations, refusing when information is missing, quiz question validation, scoring, deleting a document with its related data, mastery levels, suggestions changing with new results, and demo mode (the UI run with Streamlit's AppTest: sample loading, hidden upload and delete, per-session limits), and the evaluation report (hit@3 for two-page questions, keeping both evaluation sections in `results.md`).
+They cover: PDF validation and text extraction, OCR of scanned pages (batching, retries, model fallback), reading tables and figures (finding the pages, batching, repeating the header row when a table is split), chunking, duplicate blocking, database creation (also when several sessions start at once) and upgrades, the FAISS ID ↔ chunk mapping, search, Q&A and citations, refusing when information is missing, quiz question validation, scoring, deleting a document with its related data, mastery levels, suggestions changing with new results, and demo mode (the UI run with Streamlit's AppTest: sample loading, hidden upload and delete, per-session limits), and the evaluation report (hit@3 for two-page questions, keeping both evaluation sections in `results.md`).
 
 **Evaluation with real Gemini** in `evaluation/`: 3 documents (Python, SQL, computer networks; 16 pages, 25 chunks) in one shared FAISS index, 40 questions with expected answers, 10 questions not covered by the documents (including near-topic ones such as FULL OUTER JOIN, 3NF, FTP port), and quizzes for 6 topics:
 
@@ -203,23 +208,25 @@ Results of the run on 04/12/2026 (per-question details and how each metric is me
 
 The SQL and computer networks documents were written by the author for this evaluation.
 
-**Wikipedia set: long documents with tables and figures** in `evaluation/wiki/`: 3 documents merged from Vietnamese Wikipedia articles (Solar System and Jupiter; Economy of Vietnam; Climate change and the climate of Vietnam), 76 pages and 394 chunks in one FAISS index, and 100 questions labelled by type. Answers are graded by Gemini against reference answers. Sources and license (CC BY-SA 4.0) in [evaluation/wiki/SOURCES.md](evaluation/wiki/SOURCES.md).
+**Wikipedia set: long documents with tables and figures** in `evaluation/wiki/`: 3 documents merged from Vietnamese Wikipedia articles (Solar System and Jupiter; Economy of Vietnam; Climate change and the climate of Vietnam), 76 pages in one FAISS index (394 chunks of text; step (a) adds 66 chunks for tables and figures), and 100 questions labelled by type. Answers are graded by Gemini against reference answers. Sources and license (CC BY-SA 4.0) in [evaluation/wiki/SOURCES.md](evaluation/wiki/SOURCES.md).
 
 ```powershell
 python -m evaluation.run_wiki_eval baseline
+python -m evaluation.run_wiki_eval a
 ```
 
-Baseline (the current system), run on 06/12/2026; per-question details and typical errors in [evaluation/results.md](evaluation/results.md):
+The baseline (text only, run on 06/12/2026) and step (a), where Gemini also reads the pages that have tables or figures (run on 07/12/2026). Per-question details and typical errors in [evaluation/results.md](evaluation/results.md):
 
-| Question type | Questions | Right page in the top 3 (hit@3) | Correct answers |
-|---|---|---|---|
-| Running text | 30 | 29/30 | 30/30 |
-| Table | 20 | 20/20 | 19/20 |
-| Figure | 15 | 12/15 | 0/15 |
-| Two pages | 15 | 11/15 | 10/15 |
-| Not in the documents | 20 | | 20/20 |
+| Question type | Questions | hit@3, baseline | hit@3, (a) | Correct, baseline | Correct, (a) |
+|---|---|---|---|---|---|
+| Running text | 30 | 29/30 | 29/30 | 30/30 | 30/30 |
+| Table | 20 | 20/20 | 20/20 | 19/20 | 20/20 |
+| Figure | 15 | 12/15 | 15/15 | 0/15 | 8/15 |
+| Two pages | 15 | 11/15 | 11/15 | 10/15 | 11/15 |
+| Not in the documents | 20 | | | 20/20 | 20/20 |
+| **Total** | 100 | **72/80** | **75/80** | **79/100** | **89/100** |
 
-Pages are read as text, so charts and pictures are not seen yet. The next steps target figures and two-page questions and are measured on the same 100 questions.
+hit@3: the page with the answer is among the 3 chunks found first. With (a), figure questions go from 0/15 to 8/15 correct and the remaining wrong answers are refusals, not wrong numbers. Reading the 64 detected pages took about 7 minutes. The next steps (chunks that follow headings, hybrid search) target two-page questions and are measured on the same 100 questions.
 
 ## Limitations and next steps
 
@@ -228,7 +235,7 @@ Pages are read as text, so charts and pictures are not seen yet. The next steps 
 
 **Next steps**
 - Resume OCR from the failed page instead of starting over; measure OCR quality.
-- Handle tables, figures and long documents better (Gemini reads pages that have tables or figures, chunks follow headings, hybrid BM25 + embedding search), measured step by step on the Wikipedia set.
+- Handle long documents better (chunks follow headings, hybrid BM25 + embedding search), measured step by step on the Wikipedia set.
 - Use a second LLM to check that quiz answers are supported by the documents.
 
 ## License

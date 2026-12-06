@@ -8,10 +8,11 @@ from sqlalchemy.orm import sessionmaker
 
 from app import document_service
 from app.database import Base, file_sha256, upgrade_db
-from app.document_service import DocumentError, process_pdf, split_text
+from app.document_service import DocumentError, process_pdf, split_lines, split_text
 from app.embedding_service import index_document, load_index
 from app.models import DocumentChunk
 from app.ocr_service import OcrError
+from app.visual_service import VisualError
 
 
 def make_pdf(pages_text: list[str]) -> bytes:
@@ -49,10 +50,11 @@ def make_pdf(pages_text: list[str]) -> bytes:
 def db(tmp_path, monkeypatch):
     monkeypatch.setattr(document_service, "UPLOAD_DIR", tmp_path / "uploads")
 
-    def no_real_ocr(*args, **kwargs):
-        raise AssertionError("Test không được gọi Gemini OCR thật")
+    def no_real_gemini(*args, **kwargs):
+        raise AssertionError("Test không được gọi Gemini thật")
 
-    monkeypatch.setattr(document_service, "gemini_ocr", no_real_ocr)
+    monkeypatch.setattr(document_service, "gemini_ocr", no_real_gemini)
+    monkeypatch.setattr(document_service, "gemini_read_visuals", no_real_gemini)
     from app import models  # noqa: F401
 
     engine = create_engine(f"sqlite:///{tmp_path / 'test.db'}")
@@ -172,26 +174,27 @@ def blank_pdf(text_pages: list[str], blank_count: int) -> bytes:
     return buffer.getvalue()
 
 
-def fake_ocr(result: dict[int, str]):
+def fake_reader(result: dict[int, str]):
+    """Giả lập hàm OCR hoặc hàm đọc bảng, hình: ghi lại các trang được hỏi, trả kết quả cho sẵn."""
     calls = []
 
-    def ocr(file_bytes, page_numbers, on_progress=None):
+    def read(file_bytes, page_numbers, on_progress=None):
         calls.append(page_numbers)
         return result
 
-    ocr.calls = calls
-    return ocr
+    read.calls = calls
+    return read
 
 
 def test_process_pdf_rejects_pdf_without_text(db):
-    ocr = fake_ocr({})  # OCR cũng không thấy chữ
+    ocr = fake_reader({})  # OCR cũng không thấy chữ
     with pytest.raises(DocumentError, match="không có chữ"):
         process_pdf(db, "trang.pdf", blank_pdf([], 1), ocr_fn=ocr)
     assert ocr.calls == [[1]]
 
 
 def test_scanned_pages_are_read_by_ocr(db):
-    ocr = fake_ocr({1: "Chu doc tu anh trang mot", 2: "Chu doc tu anh trang hai"})
+    ocr = fake_reader({1: "Chu doc tu anh trang mot", 2: "Chu doc tu anh trang hai"})
     doc = process_pdf(db, "scan.pdf", blank_pdf([], 2), ocr_fn=ocr)
     chunks = document_service.get_chunks(db, doc.id)
     assert [(c.page_number, c.content) for c in chunks] == [
@@ -201,7 +204,7 @@ def test_scanned_pages_are_read_by_ocr(db):
 
 
 def test_ocr_only_runs_on_pages_without_text(db):
-    ocr = fake_ocr({2: "Trang scan duoc OCR doc"})
+    ocr = fake_reader({2: "Trang scan duoc OCR doc"})
     doc = process_pdf(db, "tron.pdf", blank_pdf(["Trang co san lop chu Python"], 1), ocr_fn=ocr)
     assert ocr.calls == [[2]]
     contents = [c.content for c in document_service.get_chunks(db, doc.id)]
@@ -214,4 +217,51 @@ def test_ocr_failure_saves_nothing(db):
 
     with pytest.raises(DocumentError, match="Gemini qua tai"):
         process_pdf(db, "scan.pdf", blank_pdf([], 1), ocr_fn=broken_ocr)
+    assert document_service.list_documents(db) == []
+
+
+def test_split_lines_repeats_table_header():
+    rows = [f"| {year} | {year - 1700} |" for year in range(2000, 2010)]
+    text = "Bảng: GDP\n| Năm | GDP |\n|---|---|\n" + "\n".join(rows) + "\n\nHình: biểu đồ cột"
+    chunks = split_lines(text, chunk_size=60)
+    assert len(chunks) == 6 and all(len(c) <= 60 for c in chunks)
+    assert all(c.startswith("| Năm | GDP |\n|---|---|\n") for c in chunks[1:])  # đoạn sau có lại dòng tên cột
+    assert all(any(row in c for c in chunks) for row in rows)  # không hàng nào bị cắt hay mất
+    assert chunks[-1].endswith("\n\nHình: biểu đồ cột")
+    assert [len(c) for c in split_lines("x" * 150, chunk_size=60)] == [60, 60, 54]  # dòng quá dài: cắt như chữ
+
+
+def test_tables_and_figures_become_chunks_on_their_page(db, monkeypatch):
+    monkeypatch.setattr(document_service, "find_visual_pages", lambda file_bytes, pages: [2])
+    reader = fake_reader({2: "| Năm | GDP |\n|---|---|\n| 2020 | 271 |"})
+    doc = process_pdf(db, "kinh_te.pdf", make_pdf(["Trang mot noi ve kinh te", "Trang hai co bang so lieu GDP"]), visual_fn=reader)
+    assert reader.calls == [[2]]
+    chunks = document_service.get_chunks(db, doc.id)
+    assert [(c.page_number, c.chunk_index) for c in chunks] == [(1, 0), (2, 1), (2, 2)]
+    assert chunks[2].content == f"{document_service.VISUAL_PREFIX}\n| Năm | GDP |\n|---|---|\n| 2020 | 271 |"
+    assert doc.chunk_count == 3
+
+
+def test_scanned_pages_are_not_read_again_for_visuals(db, monkeypatch):
+    monkeypatch.setattr(document_service, "find_visual_pages", lambda file_bytes, pages: [n for n, _ in pages])
+    reader = fake_reader({})
+    pdf = blank_pdf(["Trang co san lop chu Python"], 1)
+    process_pdf(db, "tron.pdf", pdf, ocr_fn=fake_reader({2: "Chu OCR"}), visual_fn=reader)
+    assert reader.calls == [[1]]  # trang 2 là trang scan, OCR đã đọc cả trang
+
+
+def test_visual_reading_can_be_turned_off(db, monkeypatch):
+    monkeypatch.setattr(document_service, "find_visual_pages", lambda file_bytes, pages: [1])
+    doc = process_pdf(db, "a.pdf", make_pdf(["Trang mot noi ve Python"]), read_visuals=False)  # fixture chặn gọi Gemini
+    assert doc.chunk_count == 1
+
+
+def test_visual_failure_saves_nothing(db, monkeypatch):
+    monkeypatch.setattr(document_service, "find_visual_pages", lambda file_bytes, pages: [1])
+
+    def broken(file_bytes, page_numbers, on_progress=None):
+        raise VisualError("Gemini qua tai")
+
+    with pytest.raises(DocumentError, match="Gemini qua tai"):
+        process_pdf(db, "a.pdf", make_pdf(["Trang mot noi ve Python"]), visual_fn=broken)
     assert document_service.list_documents(db) == []

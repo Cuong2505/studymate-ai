@@ -133,33 +133,34 @@ Lỗi API không đo được: không có.
 <!-- wiki-eval:start -->
 ## Bộ đánh giá Wikipedia: tài liệu dài, có bảng và hình
 
-Tài liệu (cùng một chỉ mục FAISS): `he_mat_troi.pdf` (31 trang, 117 đoạn), `kinh_te_viet_nam.pdf` (20 trang, 172 đoạn), `khi_hau.pdf` (25 trang, 105 đoạn). Ghép từ Wikipedia tiếng Việt, nguồn và giấy phép trong [wiki/SOURCES.md](wiki/SOURCES.md). 100 câu hỏi trong [wiki/questions.json](wiki/questions.json), gắn nhãn loại câu.
+Tài liệu (cùng một chỉ mục FAISS): `he_mat_troi.pdf` (31 trang), `kinh_te_viet_nam.pdf` (20 trang), `khi_hau.pdf` (25 trang). Ghép từ Wikipedia tiếng Việt, nguồn và giấy phép trong [wiki/SOURCES.md](wiki/SOURCES.md). 100 câu hỏi trong [wiki/questions.json](wiki/questions.json), gắn nhãn loại câu. Số đoạn trong chỉ mục: Mốc: 394 đoạn; (a) Gemini đọc trang có bảng, hình: 460 đoạn.
 Tạo lại bằng `python -m evaluation.run_wiki_eval <nhãn>`. Model trả lời: `gemini-3.5-flash-lite`, embedding: `gemini-embedding-001`, chấm điểm: `gemini-3.5-flash`.
 
 Cách đo:
 - **hit@3**: 3 đoạn tìm được đầu tiên có trang chứa đáp án (đúng tài liệu). Câu ghép 2 trang chỉ tính trúng khi có đủ cả hai trang. Không tính cho câu ngoài tài liệu.
 - **Trả lời đúng**: Gemini chấm câu trả lời so với đáp án tham khảo (đủ ý chính, không sai số liệu). Câu ngoài tài liệu đúng khi hệ thống nói tài liệu không có thông tin. Kết quả có thể lệch vài câu giữa các lần chạy vì LLM không cố định.
+- Từ bước (a), trang có hình lớn hoặc từ 4 dòng số liệu được `gemini-3.5-flash-lite` đọc từ ảnh trang (bảng thành markdown, mô tả hình), mỗi lần 3 trang. Cách hỏi được chọn bằng cách thử trên các trang không có câu hỏi về hình. Bản đọc được lưu lại, các bước sau dùng lại đúng bản đó.
 
 ### hit@3 theo loại câu
 
-| Loại câu | Số câu | Mốc |
-|---|---|---|
-| Chữ thường | 30 | 29/30 (97%) |
-| Cần đọc bảng | 20 | 20/20 (100%) |
-| Cần đọc hình | 15 | 12/15 (80%) |
-| Ghép 2 trang | 15 | 11/15 (73%) |
-| **Tổng** | 80 | **72/80 (90%)** |
+| Loại câu | Số câu | Mốc | (a) Gemini đọc trang có bảng, hình |
+|---|---|---|---|
+| Chữ thường | 30 | 29/30 (97%) | 29/30 (97%) |
+| Cần đọc bảng | 20 | 20/20 (100%) | 20/20 (100%) |
+| Cần đọc hình | 15 | 12/15 (80%) | 15/15 (100%) |
+| Ghép 2 trang | 15 | 11/15 (73%) | 11/15 (73%) |
+| **Tổng** | 80 | **72/80 (90%)** | **75/80 (94%)** |
 
 ### Tỷ lệ trả lời đúng theo loại câu
 
-| Loại câu | Số câu | Mốc |
-|---|---|---|
-| Chữ thường | 30 | 30/30 (100%) |
-| Cần đọc bảng | 20 | 19/20 (95%) |
-| Cần đọc hình | 15 | 0/15 (0%) |
-| Ghép 2 trang | 15 | 10/15 (67%) |
-| Ngoài tài liệu | 20 | 20/20 (100%) |
-| **Tổng** | 100 | **79/100 (79%)** |
+| Loại câu | Số câu | Mốc | (a) Gemini đọc trang có bảng, hình |
+|---|---|---|---|
+| Chữ thường | 30 | 30/30 (100%) | 30/30 (100%) |
+| Cần đọc bảng | 20 | 19/20 (95%) | 20/20 (100%) |
+| Cần đọc hình | 15 | 0/15 (0%) | 8/15 (53%) |
+| Ghép 2 trang | 15 | 10/15 (67%) | 11/15 (73%) |
+| Ngoài tài liệu | 20 | 20/20 (100%) | 20/20 (100%) |
+| **Tổng** | 100 | **79/100 (79%)** | **89/100 (89%)** |
 
 ### Câu sai điển hình: Mốc (chạy lúc 2026-12-06 16:07 UTC)
 
@@ -170,6 +171,17 @@ Cách đo:
 | Cần đọc hình | Hình minh họa quỹ đạo các hành tinh trong hệ Mặt Trời (phần nói về quỹ đạo) được lấy từ công cụ nào của NASA? | Eyes on the Solar System của NASA. | Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này. | he_mat_troi.pdf tr.4, he_mat_troi.pdf tr.2, he_mat_troi.pdf tr.25 | Hệ thống trả lời là tài liệu không đủ thông tin. |
 | Ghép 2 trang | Năm 2014 Việt Nam đứng thứ mấy về GDP theo IMF, và năm 2022 GDP danh nghĩa của Việt Nam xếp hạng mấy? | Năm 2014 đứng thứ 32; năm 2022 xếp hạng 36. | Dựa trên các tài liệu được cung cấp: - Năm 2014, Việt Nam đứng thứ 32 về xếp hạng GDP theo thống kê của IMF [2]. - Tài liệu không cung cấp thông tin về việc năm 2022 GDP danh nghĩa của Việt Nam xếp hạng mấy. | kinh_te_viet_nam.pdf tr.7, kinh_te_viet_nam.pdf tr.20, kinh_te_viet_nam.pdf tr.1 | Trả lời thiếu xếp hạng GDP năm 2022 (hạng 36) do bảo tài liệu không cung cấp. |
 | Ghép 2 trang | Tàu Voyager 1 chụp ảnh Vết Đỏ Lớn vào ngày nào, và nó tiếp cận Sao Mộc gần nhất vào ngày nào? | Chụp Vết Đỏ Lớn ngày 25 tháng 2 năm 1979; tiếp cận gần nhất ngày 5 tháng 3 năm 1979 (349.000 km). | Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này. | he_mat_troi.pdf tr.20, he_mat_troi.pdf tr.28, he_mat_troi.pdf tr.28 | Hệ thống trả lời là tài liệu không đủ thông tin. |
+
+Lỗi API không đo được: không có.
+
+### Câu sai điển hình: (a) Gemini đọc trang có bảng, hình (chạy lúc 2026-12-06 17:06 UTC)
+
+| Loại | Câu hỏi | Đáp án | Hệ thống trả lời | 3 đoạn tìm được | Lý do chấm |
+|---|---|---|---|---|---|
+| Cần đọc hình | Hình minh họa quỹ đạo các hành tinh trong hệ Mặt Trời (phần nói về quỹ đạo) được lấy từ công cụ nào của NASA? | Eyes on the Solar System của NASA. | Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này. | he_mat_troi.pdf tr.4, he_mat_troi.pdf tr.10, he_mat_troi.pdf tr.4 | Hệ thống trả lời là tài liệu không đủ thông tin. |
+| Cần đọc hình | Trong biểu đồ khu vực ở được của các hành tinh, hành tinh nào của hệ Mặt Trời nằm ngoài khu vực ở được? | Sao Kim (Trái Đất và Sao Hỏa nằm trong khu vực ở được). | Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này. | he_mat_troi.pdf tr.12, he_mat_troi.pdf tr.12, he_mat_troi.pdf tr.10 | Hệ thống trả lời là tài liệu không đủ thông tin. |
+| Ghép 2 trang | Tàu Voyager 1 chụp ảnh Vết Đỏ Lớn vào ngày nào, và nó tiếp cận Sao Mộc gần nhất vào ngày nào? | Chụp Vết Đỏ Lớn ngày 25 tháng 2 năm 1979; tiếp cận gần nhất ngày 5 tháng 3 năm 1979 (349.000 km). | Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này. | he_mat_troi.pdf tr.20, he_mat_troi.pdf tr.20, he_mat_troi.pdf tr.21 | Hệ thống trả lời là tài liệu không đủ thông tin. |
+| Ghép 2 trang | Năm 2014 Việt Nam đứng thứ mấy về GDP theo IMF, và năm 2022 GDP danh nghĩa của Việt Nam xếp hạng mấy? | Năm 2014 đứng thứ 32; năm 2022 xếp hạng 36. | Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này. | kinh_te_viet_nam.pdf tr.7, kinh_te_viet_nam.pdf tr.20, kinh_te_viet_nam.pdf tr.1 | Hệ thống trả lời là tài liệu không đủ thông tin. |
 
 Lỗi API không đo được: không có.
 <!-- wiki-eval:end -->

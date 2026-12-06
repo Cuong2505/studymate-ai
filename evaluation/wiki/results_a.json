@@ -1,0 +1,1527 @@
+{
+ "label": "a",
+ "date": "2026-12-06 17:06 UTC",
+ "chat_model": "gemini-3.5-flash-lite",
+ "visual_model": "gemini-3.5-flash-lite",
+ "embedding_model": "gemini-embedding-001",
+ "judge_model": "gemini-3.5-flash",
+ "documents": [
+  {
+   "name": "he_mat_troi.pdf",
+   "pages": 31,
+   "chunks": 149
+  },
+  {
+   "name": "kinh_te_viet_nam.pdf",
+   "pages": 20,
+   "chunks": 189
+  },
+  {
+   "name": "khi_hau.pdf",
+   "pages": 25,
+   "chunks": 122
+  }
+ ],
+ "questions": [
+  {
+   "id": "hmt-t01",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời đầy đủ và chính xác tên tàu vũ trụ Viking 1.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.3",
+    "he_mat_troi.pdf tr.3",
+    "he_mat_troi.pdf tr.3"
+   ],
+   "found": true,
+   "answer": "Tàu Viking 1 là tàu đầu tiên đáp trên Sao Hỏa [1][2][3]."
+  },
+  {
+   "id": "hmt-t02",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu đầy đủ và chính xác các con số về khối lượng (99,8%) và đường kính (109 lần).",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.5",
+    "he_mat_troi.pdf tr.5",
+    "he_mat_troi.pdf tr.16"
+   ],
+   "found": true,
+   "answer": "Mặt Trời chiếm 99,8% tổng khối lượng của các vật thể trong hệ Mặt Trời [1] và có đường kính lớn hơn Trái Đất 109 lần [1]."
+  },
+  {
+   "id": "hmt-t03",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời cung cấp đầy đủ thông tin về áp suất (gấp 95 lần) và nhiệt độ (480 °C).",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.7",
+    "he_mat_troi.pdf tr.6",
+    "he_mat_troi.pdf tr.18"
+   ],
+   "found": true,
+   "answer": "- Áp suất tại bề mặt Sao Kim lớn gấp 95 lần khí quyển Trái Đất [1].\n- Nhiệt độ tại bề mặt Sao Kim là 480 °C [1]."
+  },
+  {
+   "id": "hmt-t04",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời đầy đủ và chính xác cả hai vế của câu hỏi.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.9",
+    "he_mat_troi.pdf tr.20",
+    "he_mat_troi.pdf tr.28"
+   ],
+   "found": true,
+   "answer": "Vành đai của Sao Thổ có thể nhìn thấy được qua kính thiên văn tại Trái Đất, còn vành đai của các hành tinh khổng lồ khác được phát hiện bằng phi thuyền vũ trụ [1]."
+  },
+  {
+   "id": "hmt-t05",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu đủ hai loại hành tinh còn thiếu: hành tinh có quỹ đạo nhỏ hơn Sao Thủy và siêu Trái Đất.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.12",
+    "he_mat_troi.pdf tr.1",
+    "he_mat_troi.pdf tr.12"
+   ],
+   "found": true,
+   "answer": "So với các loại hành tinh hay được tìm thấy ở các hệ sao khác, hệ Mặt Trời thiếu hành tinh có quỹ đạo bé hơn Sao Thủy và \"siêu Trái Đất\" (hành tinh có kích thước lớn hơn nhiều lần Trái Đất) [1][3]."
+  },
+  {
+   "id": "hmt-t06",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời chính xác cả tốc độ co (2 cm/năm) và cơ chế (Kelvin-Helmholtz/co đoạn nhiệt).",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.17",
+    "he_mat_troi.pdf tr.16",
+    "he_mat_troi.pdf tr.17"
+   ],
+   "found": true,
+   "answer": "- Sao Mộc co lại khoảng 2 cm mỗi năm [1].\n- Quá trình này có nguyên nhân từ cơ chế Kelvin–Helmholtz thông qua quá trình co đoạn nhiệt [1]."
+  },
+  {
+   "id": "hmt-t07",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu chính xác vị trí hình thành (bán cầu nam) và nguyên nhân (cơn bão oval trắng kết hợp).",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.20",
+    "he_mat_troi.pdf tr.20",
+    "he_mat_troi.pdf tr.19"
+   ],
+   "found": true,
+   "answer": "- Nó hình thành ở phía nam bán cầu [1].\n- Nó hình thành khi một vài cơn bão oval trắng nhỏ hơn kết hợp lại thành một cơn bão duy nhất (ba cơn bão nhỏ hơn trong số đó đã được quan sát đầu tiên từ năm 1938) [1]."
+  },
+  {
+   "id": "hmt-t08",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời chính xác thông tin về tên tiểu hành tinh (588 Achilles), người phát hiện (Max Wolf) và năm phát hiện (1906).",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.25",
+    "he_mat_troi.pdf tr.25",
+    "he_mat_troi.pdf tr.2"
+   ],
+   "found": true,
+   "answer": "Tiểu hành tinh Troia đầu tiên của Sao Mộc là 588 Achilles, do nhà thiên văn học Max Wolf phát hiện vào năm 1906 [1]."
+  },
+  {
+   "id": "hmt-t09",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời chính xác năm bị hủy là 2005.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.30",
+    "he_mat_troi.pdf tr.30",
+    "he_mat_troi.pdf tr.29"
+   ],
+   "found": true,
+   "answer": "Dự án Jupiter Icy Moons Orbiter (JIMO) của NASA đã bị hủy vào năm 2005 [1]."
+  },
+  {
+   "id": "hmt-t10",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời chính xác tên vị thần Marduk.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.31",
+    "he_mat_troi.pdf tr.14",
+    "he_mat_troi.pdf tr.31"
+   ],
+   "found": true,
+   "answer": "Người Babylon gọi Sao Mộc là đại diện cho vị thần \"Marduk\" của họ [1]."
+  },
+  {
+   "id": "hmt-b01",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời hoàn toàn chính xác theo đáp án tham khảo.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.1",
+    "he_mat_troi.pdf tr.1",
+    "he_mat_troi.pdf tr.2"
+   ],
+   "found": true,
+   "answer": "Theo bảng thông số của hệ Mặt Trời, có 3.969 sao chổi đã được biết đến [1]."
+  },
+  {
+   "id": "hmt-b02",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời hoàn toàn chính xác theo đáp án tham khảo.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.2",
+    "he_mat_troi.pdf tr.2",
+    "he_mat_troi.pdf tr.1"
+   ],
+   "found": true,
+   "answer": "Hệ Mặt Trời mất 230 triệu năm để quay hết một vòng quanh tâm Ngân Hà [1][2]."
+  },
+  {
+   "id": "hmt-b03",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời hoàn toàn chính xác theo đáp án tham khảo.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.15",
+    "he_mat_troi.pdf tr.22",
+    "he_mat_troi.pdf tr.14"
+   ],
+   "found": true,
+   "answer": "Tốc độ vũ trụ cấp 2 của Sao Mộc là 59,5 km/s [1][4]."
+  },
+  {
+   "id": "hmt-b04",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời đầy đủ và chính xác số liệu theo đáp án.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.15",
+    "he_mat_troi.pdf tr.15",
+    "he_mat_troi.pdf tr.15"
+   ],
+   "found": true,
+   "answer": "Gia tốc hấp dẫn ở bề mặt Sao Mộc là $24,79\\text{ m/s}^2$ (hoặc $2,528\\text{ g}$) [1][2]."
+  },
+  {
+   "id": "hmt-b05",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời hoàn toàn chính xác theo đáp án tham khảo.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.16",
+    "he_mat_troi.pdf tr.16",
+    "he_mat_troi.pdf tr.15"
+   ],
+   "found": true,
+   "answer": "Methan chiếm khoảng ~0,3% thành phần khí quyển Sao Mộc [1][2]."
+  },
+  {
+   "id": "hmt-b06",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời đầy đủ hai ý (vệ tinh Callisto và 16,69 ngày) theo đáp án.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.24",
+    "he_mat_troi.pdf tr.24",
+    "he_mat_troi.pdf tr.26"
+   ],
+   "found": true,
+   "answer": "Trong bốn vệ tinh Galilei, vệ tinh có chu kỳ quỹ đạo dài nhất là Callisto với chu kỳ quỹ đạo dài 16,69 ngày [1][2]."
+  },
+  {
+   "id": "hmt-b07",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời hoàn toàn chính xác theo đáp án tham khảo.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.28",
+    "he_mat_troi.pdf tr.28",
+    "he_mat_troi.pdf tr.28"
+   ],
+   "found": true,
+   "answer": "Tàu Pioneer 11 tiếp cận Sao Mộc gần nhất vào ngày 4 tháng 12 năm 1974 ở khoảng cách 34.000 km [1][2]."
+  },
+  {
+   "id": "hmt-f01",
+   "type": "figure",
+   "hit3": true,
+   "correct": false,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.4",
+    "he_mat_troi.pdf tr.10",
+    "he_mat_troi.pdf tr.4"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "hmt-f02",
+   "type": "figure",
+   "hit3": true,
+   "correct": false,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.12",
+    "he_mat_troi.pdf tr.12",
+    "he_mat_troi.pdf tr.10"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "hmt-f03",
+   "type": "figure",
+   "hit3": true,
+   "correct": false,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.13",
+    "he_mat_troi.pdf tr.5",
+    "he_mat_troi.pdf tr.13"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "hmt-f04",
+   "type": "figure",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời hoàn toàn chính xác theo đáp án tham khảo.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.11",
+    "he_mat_troi.pdf tr.8",
+    "he_mat_troi.pdf tr.4"
+   ],
+   "found": true,
+   "answer": "Thanh tỷ lệ ứng với khoảng cách 50 AU [1]."
+  },
+  {
+   "id": "hmt-f05",
+   "type": "figure",
+   "hit3": true,
+   "correct": false,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.25",
+    "he_mat_troi.pdf tr.25",
+    "he_mat_troi.pdf tr.8"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "hmt-m01",
+   "type": "multi",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu đầy đủ và chính xác cả hai ý theo đáp án tham khảo.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.16",
+    "he_mat_troi.pdf tr.17",
+    "he_mat_troi.pdf tr.16"
+   ],
+   "found": true,
+   "answer": "- Sao Mộc nặng (có khối lượng) lớn hơn 318 lần Trái Đất [3][5].\n- Sao Mộc cần khoảng 75 lần khối lượng của nó để phản ứng nhiệt hạch tổng hợp xảy ra [2]."
+  },
+  {
+   "id": "hmt-m02",
+   "type": "multi",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu đầy đủ và chính xác cả hai ý theo đáp án tham khảo.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.26",
+    "he_mat_troi.pdf tr.14",
+    "he_mat_troi.pdf tr.24"
+   ],
+   "found": true,
+   "answer": "Galileo phát hiện ra các vệ tinh của Sao Mộc vào năm 1610 [1][2]. \n\nTrong các vệ tinh Galilei, vệ tinh quay quanh Sao Mộc nhanh nhất là Io (với chu kỳ quỹ đạo là 1,77 ngày) [3]."
+  },
+  {
+   "id": "hmt-m03",
+   "type": "multi",
+   "hit3": false,
+   "correct": false,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.20",
+    "he_mat_troi.pdf tr.20",
+    "he_mat_troi.pdf tr.21"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "hmt-m04",
+   "type": "multi",
+   "hit3": true,
+   "correct": true,
+   "reason": "Trả lời đầy đủ và chính xác các ý chính trong đáp án.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.31",
+    "he_mat_troi.pdf tr.31",
+    "he_mat_troi.pdf tr.14"
+   ],
+   "found": true,
+   "answer": "- Tên \"Sao Mộc\" trong tiếng Việt được đặt dựa vào hành \"mộc\" trong ngũ hành [1][3].\n- Người Hy Lạp gọi hành tinh này là Zeus (hoặc Dias), hoặc Φαέθων (Phaethon, có nghĩa là \"sáng chói\") [1][2]."
+  },
+  {
+   "id": "hmt-m05",
+   "type": "multi",
+   "hit3": true,
+   "correct": true,
+   "reason": "Trả lời đầy đủ và chính xác các ý chính trong đáp án.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.3",
+    "he_mat_troi.pdf tr.2",
+    "he_mat_troi.pdf tr.2"
+   ],
+   "found": true,
+   "answer": "Theo định luật Kepler thứ nhất, các hành tinh trong hệ Mặt Trời chuyển động theo quỹ đạo elip có tâm sai rất bé (quỹ đạo tròn, ít dẹt) và nhận Mặt Trời làm tiêu điểm [1]. \n\nJohannes Kepler đã tạo ra bảng Rudolf để tiên đoán vị trí chính xác của các hành tinh [2]."
+  },
+  {
+   "id": "hmt-o01",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.30",
+    "he_mat_troi.pdf tr.29",
+    "he_mat_troi.pdf tr.29"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "hmt-o02",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.3",
+    "he_mat_troi.pdf tr.3",
+    "he_mat_troi.pdf tr.3"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "hmt-o03",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.7",
+    "he_mat_troi.pdf tr.24",
+    "he_mat_troi.pdf tr.4"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "hmt-o04",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.2",
+    "he_mat_troi.pdf tr.21",
+    "he_mat_troi.pdf tr.6"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "hmt-o05",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.30",
+    "he_mat_troi.pdf tr.21",
+    "he_mat_troi.pdf tr.3"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "hmt-o06",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.13",
+    "he_mat_troi.pdf tr.5",
+    "he_mat_troi.pdf tr.17"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "hmt-o07",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "he_mat_troi.pdf tr.21",
+    "he_mat_troi.pdf tr.9",
+    "he_mat_troi.pdf tr.14"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kt-t01",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Trả lời chính xác con số 14% theo đáp án.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.3",
+    "kinh_te_viet_nam.pdf tr.3",
+    "kinh_te_viet_nam.pdf tr.3"
+   ],
+   "found": true,
+   "answer": "Năm 1931, công nghiệp chiếm 14% trong tổng giá trị sản phẩm quốc nội của Đông Dương [1]."
+  },
+  {
+   "id": "kt-t02",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Trả lời đúng năm 1994.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.4",
+    "kinh_te_viet_nam.pdf tr.4",
+    "kinh_te_viet_nam.pdf tr.3"
+   ],
+   "found": true,
+   "answer": "Chế độ phân phối bằng tem phiếu chấm dứt vào năm 1994 [1][2]."
+  },
+  {
+   "id": "kt-t03",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Trả lời đầy đủ và chính xác các thông tin về số lần tăng và thứ hạng.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.7",
+    "kinh_te_viet_nam.pdf tr.8",
+    "kinh_te_viet_nam.pdf tr.1"
+   ],
+   "found": true,
+   "answer": "Trong 10 năm (2006 đến 2015), GDP bình quân đầu người của Việt Nam tăng khoảng 3,5 lần, và tốc độ này xếp hạng 16 trên thế giới [1]."
+  },
+  {
+   "id": "kt-t04",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Trả lời đúng năm 2030.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.9",
+    "kinh_te_viet_nam.pdf tr.17",
+    "kinh_te_viet_nam.pdf tr.5"
+   ],
+   "found": true,
+   "answer": "Đảng Cộng sản Việt Nam đặt mục tiêu hoàn thành công nghiệp hóa, hiện đại hóa vào năm 2030 [1]."
+  },
+  {
+   "id": "kt-t05",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Trả lời đầy đủ tên địa phương và số liệu GDP bình quân đầu người.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.10",
+    "kinh_te_viet_nam.pdf tr.10",
+    "kinh_te_viet_nam.pdf tr.10"
+   ],
+   "found": true,
+   "answer": "Theo báo cáo chính trị Đại hội Đảng bộ các tỉnh, thành phố năm 2015, Thành phố Hồ Chí Minh là địa phương có GDP bình quân đầu người cao nhất, đạt 5.538 USD/người [1]."
+  },
+  {
+   "id": "kt-t06",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Trả lời đúng số tiền thặng dư 11,12 tỷ USD.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.12",
+    "kinh_te_viet_nam.pdf tr.12",
+    "kinh_te_viet_nam.pdf tr.2"
+   ],
+   "found": true,
+   "answer": "Năm 2019, cán cân thương mại hàng hóa của Việt Nam thặng dư ở mức 11,12 tỷ USD [1]."
+  },
+  {
+   "id": "kt-t07",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Trả lời đúng con số 3.858 km.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.13",
+    "kinh_te_viet_nam.pdf tr.12",
+    "kinh_te_viet_nam.pdf tr.13"
+   ],
+   "found": true,
+   "answer": "Theo kế hoạch của Bộ Giao thông vận tải, đến hết năm 2025 sẽ đưa vào khai thác khoảng 3.858 km đường bộ cao tốc [1]."
+  },
+  {
+   "id": "kt-t08",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Trả lời đầy đủ số tuyến và tổng chiều dài.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.15",
+    "kinh_te_viet_nam.pdf tr.14",
+    "kinh_te_viet_nam.pdf tr.14"
+   ],
+   "found": true,
+   "answer": "Tính đến thời điểm tháng 7 năm 2020, cả nước Việt Nam có 45 tuyến đường thủy nội địa với tổng chiều dài khoảng 7075 km [1]."
+  },
+  {
+   "id": "kt-t09",
+   "type": "text",
+   "hit3": false,
+   "correct": true,
+   "reason": "Câu trả lời hoàn toàn chính xác với thông tin tham khảo.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.8",
+    "kinh_te_viet_nam.pdf tr.8",
+    "kinh_te_viet_nam.pdf tr.7"
+   ],
+   "found": true,
+   "answer": "Giai đoạn 1991–2020, tốc độ tăng trưởng GDP trung bình của Việt Nam đạt 7,14% [4]."
+  },
+  {
+   "id": "kt-t10",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời đầy đủ và chính xác (Mỹ kim tương đương USD).",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.20",
+    "kinh_te_viet_nam.pdf tr.20",
+    "kinh_te_viet_nam.pdf tr.19"
+   ],
+   "found": true,
+   "answer": "Tháng 6 năm 2020, Ngân hàng Thế giới đã phê duyệt khoản vay từ Hiệp hội phát triển quốc tế (IDA) với tổng mức cam kết 84,4 triệu Mỹ kim để hỗ trợ Việt Nam ứng phó với biến đổi khí hậu [1]."
+  },
+  {
+   "id": "kt-b01",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời hoàn toàn chính xác với thông tin tham khảo.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.1",
+    "kinh_te_viet_nam.pdf tr.1",
+    "kinh_te_viet_nam.pdf tr.9"
+   ],
+   "found": true,
+   "answer": "Theo bảng số liệu tổng quan, lực lượng lao động của Việt Nam năm 2019 là 57,25 triệu người [1][2]."
+  },
+  {
+   "id": "kt-b02",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời hoàn toàn chính xác với thông tin tham khảo.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.11",
+    "kinh_te_viet_nam.pdf tr.2",
+    "kinh_te_viet_nam.pdf tr.2"
+   ],
+   "found": true,
+   "answer": "Dự trữ ngoại hối của Việt Nam ước tính năm 2022 là 89 tỷ đô la [2][3]."
+  },
+  {
+   "id": "kt-b03",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu đúng tên đối tác và tỷ lệ phần trăm.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.2",
+    "kinh_te_viet_nam.pdf tr.2",
+    "kinh_te_viet_nam.pdf tr.12"
+   ],
+   "found": true,
+   "answer": "Đối tác xuất khẩu lớn nhất của Việt Nam là Hoa Kỳ, chiếm 28,63%. [1][2]"
+  },
+  {
+   "id": "kt-b04",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời hoàn toàn chính xác với thông tin tham khảo.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.7",
+    "kinh_te_viet_nam.pdf tr.7",
+    "kinh_te_viet_nam.pdf tr.7"
+   ],
+   "found": true,
+   "answer": "Theo bảng chỉ tiêu kinh tế vĩ mô giai đoạn 2021–2025, GDP danh nghĩa của Việt Nam năm 2024 là 470 tỷ USD [1][3]."
+  },
+  {
+   "id": "kt-b05",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu đúng năm và giá trị vốn FDI đăng ký cao nhất.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.15",
+    "kinh_te_viet_nam.pdf tr.15",
+    "kinh_te_viet_nam.pdf tr.15"
+   ],
+   "found": true,
+   "answer": "Theo bảng số liệu, năm 2008 là năm có vốn FDI đăng ký cao nhất và đạt 71,7 tỷ USD [1]."
+  },
+  {
+   "id": "kt-b06",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời hoàn toàn chính xác với thông tin tham khảo.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.15",
+    "kinh_te_viet_nam.pdf tr.9",
+    "kinh_te_viet_nam.pdf tr.15"
+   ],
+   "found": true,
+   "answer": "Kiều hối gửi về Việt Nam năm 2010 là 8,1 tỷ USD [1]."
+  },
+  {
+   "id": "kt-b07",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu đúng năm và con số cụ thể.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.15",
+    "kinh_te_viet_nam.pdf tr.15",
+    "kinh_te_viet_nam.pdf tr.9"
+   ],
+   "found": true,
+   "answer": "Theo bảng số liệu 2000–2016, GDP bình quân đầu người của Việt Nam lần đầu vượt 1.000 USD vào năm 2008 (đạt 1.052 USD) [1][2]."
+  },
+  {
+   "id": "kt-f01",
+   "type": "figure",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời trả lời đầy đủ hai ý của câu hỏi, giá trị đọc biểu đồ nằm trong mức cho phép.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.3",
+    "kinh_te_viet_nam.pdf tr.8",
+    "kinh_te_viet_nam.pdf tr.6"
+   ],
+   "found": true,
+   "answer": "Theo biểu đồ GDP của Việt Nam và các nước trong khu vực (tính đến 2017), Hàn Quốc (KOREA, REP) là nước có GDP lớn nhất (đạt mức cao nhất khoảng 1,4 nghìn tỷ USD) [1]. Việt Nam nằm ở phía dưới với quy mô GDP thấp nhất trong các quốc gia được biểu diễn (gồm Hàn Quốc, Thái Lan, Philippines, Việt Nam) [1]."
+  },
+  {
+   "id": "kt-f02",
+   "type": "figure",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu đúng khoảng thời gian (1986) và mức lạm phát đạt đỉnh phù hợp với đáp án tham khảo.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.5",
+    "kinh_te_viet_nam.pdf tr.17",
+    "kinh_te_viet_nam.pdf tr.5"
+   ],
+   "found": true,
+   "answer": "Theo biểu đồ tỷ lệ lạm phát của Việt Nam thời kỳ 1980-2010, lạm phát đạt đỉnh cao nhất vào khoảng năm 1986-1988 với mức hơn 450% - gần 500% [1]."
+  },
+  {
+   "id": "kt-f03",
+   "type": "figure",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu khoảng năm 1985, nằm trong sai số cho phép khi đọc biểu đồ so với đáp án khoảng năm 1984.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.11",
+    "kinh_te_viet_nam.pdf tr.3",
+    "kinh_te_viet_nam.pdf tr.6"
+   ],
+   "found": true,
+   "answer": "Theo biểu đồ GDP của Việt Nam tính theo phần trăm của Hàn Quốc, tỷ lệ này đạt đỉnh cao nhất khoảng năm 1985 [1]."
+  },
+  {
+   "id": "kt-f04",
+   "type": "figure",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu đúng tên quốc gia (Thái Lan) và tỷ lệ thất nghiệp tương đương với đáp án.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.16",
+    "kinh_te_viet_nam.pdf tr.16",
+    "kinh_te_viet_nam.pdf tr.17"
+   ],
+   "found": true,
+   "answer": "Theo biểu đồ so sánh tỷ lệ thất nghiệp giữa Việt Nam và một số quốc gia trong khu vực Đông Á và Đông Nam Á năm 2010, nước có tỷ lệ thất nghiệp thấp nhất là Thailand (khoảng 1%) [1]."
+  },
+  {
+   "id": "kt-f05",
+   "type": "figure",
+   "hit3": true,
+   "correct": false,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.17",
+    "kinh_te_viet_nam.pdf tr.5",
+    "kinh_te_viet_nam.pdf tr.16"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kt-m01",
+   "type": "multi",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời cung cấp chính xác GDP bình quân đầu người cho cả hai năm 2018 và 2022.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.9",
+    "kinh_te_viet_nam.pdf tr.1",
+    "kinh_te_viet_nam.pdf tr.10"
+   ],
+   "found": true,
+   "answer": "- GDP bình quân đầu người của Việt Nam năm 2018 là 2.540 USD [1].\n- GDP bình quân đầu người của Việt Nam năm 2022 là 4.110 USD [5]."
+  },
+  {
+   "id": "kt-m02",
+   "type": "multi",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời cung cấp chính xác kim ngạch xuất khẩu cho cả hai năm 2008 và 2022.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.12",
+    "kinh_te_viet_nam.pdf tr.2",
+    "kinh_te_viet_nam.pdf tr.20"
+   ],
+   "found": true,
+   "answer": "- Năm 2008: Việt Nam xuất khẩu được khoảng 64,8 tỷ Mỹ kim [1].\n- Năm 2022: Kim ngạch xuất khẩu là 371,5 tỷ đô la (ước tính) [2][4]."
+  },
+  {
+   "id": "kt-m03",
+   "type": "multi",
+   "hit3": true,
+   "correct": false,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.7",
+    "kinh_te_viet_nam.pdf tr.20",
+    "kinh_te_viet_nam.pdf tr.1"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kt-m04",
+   "type": "multi",
+   "hit3": false,
+   "correct": false,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.7",
+    "kinh_te_viet_nam.pdf tr.7",
+    "kinh_te_viet_nam.pdf tr.6"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kt-m05",
+   "type": "multi",
+   "hit3": false,
+   "correct": false,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.15",
+    "kinh_te_viet_nam.pdf tr.15",
+    "kinh_te_viet_nam.pdf tr.18"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kt-o01",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.10",
+    "kinh_te_viet_nam.pdf tr.10",
+    "kinh_te_viet_nam.pdf tr.10"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kt-o02",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.15",
+    "kinh_te_viet_nam.pdf tr.5",
+    "kinh_te_viet_nam.pdf tr.6"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kt-o03",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.19",
+    "kinh_te_viet_nam.pdf tr.9",
+    "kinh_te_viet_nam.pdf tr.16"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kt-o04",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.17",
+    "kinh_te_viet_nam.pdf tr.15",
+    "kinh_te_viet_nam.pdf tr.5"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kt-o05",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.16",
+    "kinh_te_viet_nam.pdf tr.11",
+    "kinh_te_viet_nam.pdf tr.12"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kt-o06",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.10",
+    "kinh_te_viet_nam.pdf tr.1",
+    "kinh_te_viet_nam.pdf tr.10"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kh-t01",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu chính xác tên tổ chức (WHO).",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.2",
+    "khi_hau.pdf tr.11",
+    "khi_hau.pdf tr.11"
+   ],
+   "found": true,
+   "answer": "Tổ chức Y tế Thế giới (WHO) [1][2]"
+  },
+  {
+   "id": "kh-t02",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu đúng tỷ lệ 29%.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.5",
+    "khi_hau.pdf tr.15",
+    "khi_hau.pdf tr.15"
+   ],
+   "found": true,
+   "answer": "Bể chứa bề mặt đất ước tính loại bỏ khoảng 29% khí thải CO2 toàn cầu mỗi năm [1]."
+  },
+  {
+   "id": "kh-t03",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời cung cấp đầy đủ và chính xác tỷ lệ phản chiếu của băng biển và bề mặt đại dương tối.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.6",
+    "khi_hau.pdf tr.6",
+    "khi_hau.pdf tr.3"
+   ],
+   "found": true,
+   "answer": "Băng biển phản chiếu từ 50% đến 70% bức xạ mặt trời chiếu tới, trong khi bề mặt đại dương tối chỉ phản chiếu 6% [1][2]."
+  },
+  {
+   "id": "kh-t04",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu chính xác tỷ lệ 85% hoặc hơn.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.14",
+    "khi_hau.pdf tr.13",
+    "khi_hau.pdf tr.14"
+   ],
+   "found": true,
+   "answer": "Để trung hòa carbon vào năm 2050, năng lượng tái tạo sẽ trở thành hình thức sinh điện chủ đạo, lên tới 85% hoặc hơn vào năm 2050 trong một số kịch bản [1]."
+  },
+  {
+   "id": "kh-t05",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu chính xác số tiền trợ cấp trực tiếp là 319 tỷ USD.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.17",
+    "khi_hau.pdf tr.13",
+    "khi_hau.pdf tr.17"
+   ],
+   "found": true,
+   "answer": "Khoản trợ cấp nhiên liệu hóa thạch trực tiếp toàn cầu trong năm 2017 là 319 tỷ đôla [1]."
+  },
+  {
+   "id": "kh-t06",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời đúng và đầy đủ thông tin so với đáp án.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.18",
+    "khi_hau.pdf tr.17",
+    "khi_hau.pdf tr.13"
+   ],
+   "found": true,
+   "answer": "Tu chính Kigali 2016 của Nghị định thư Montreal nhắm đến giảm phát thải hydrofluorocarbon, một nhóm khí nhà kính đáng kể được sử dụng để thay cho các khí phá hủy ozone bị cấm [1]."
+  },
+  {
+   "id": "kh-t07",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời đầy đủ các ý chính theo đáp án tham khảo.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.20",
+    "khi_hau.pdf tr.4",
+    "khi_hau.pdf tr.20"
+   ],
+   "found": true,
+   "answer": "Năm 1859, John Tyndall xác định rằng nitơ và oxy (chiếm 99% không khí khô) không cản trở bức xạ hồng ngoại, trong khi hơi nước và một lượng nhỏ các khí (đáng kể nhất là methane và carbon dioxide) hấp thụ bức xạ hồng ngoại và khi ấm lên sẽ phát bức xạ hồng ngoại [1]."
+  },
+  {
+   "id": "kh-t08",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu đầy đủ thông tin phân loại khí hậu của các vùng.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.21",
+    "khi_hau.pdf tr.21",
+    "khi_hau.pdf tr.25"
+   ],
+   "found": true,
+   "answer": "Theo phân loại khí hậu Köppen:\n- Khu vực Bắc Bộ thuộc kiểu khí hậu cận nhiệt đới ẩm [1].\n- Khu vực Trung Bộ và Nam Bộ thuộc kiểu khí hậu nhiệt đới [1]."
+  },
+  {
+   "id": "kh-t09",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời chính xác số ngày dông mỗi năm.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.22",
+    "khi_hau.pdf tr.24",
+    "khi_hau.pdf tr.24"
+   ],
+   "found": true,
+   "answer": "Mỗi năm Việt Nam có khoảng 20–80 ngày có dông [2]."
+  },
+  {
+   "id": "kh-t10",
+   "type": "text",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu chính xác loại gió.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.25",
+    "khi_hau.pdf tr.25",
+    "khi_hau.pdf tr.25"
+   ],
+   "found": true,
+   "answer": "Vào mùa hè, vùng phía bắc đèo Hải Vân chịu ảnh hưởng mạnh mẽ của gió Lào (gió Tây khô nóng) [2]."
+  },
+  {
+   "id": "kh-b01",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu chính xác tháng và lượng giáng thủy.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.23",
+    "khi_hau.pdf tr.23",
+    "khi_hau.pdf tr.23"
+   ],
+   "found": true,
+   "answer": "Tháng có lượng giáng thủy trung bình cao nhất là tháng 9 với 265 mm (10.4 inches) [1]."
+  },
+  {
+   "id": "kh-b02",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời chính xác nhiệt độ trung bình ngày cả năm.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.23",
+    "khi_hau.pdf tr.23",
+    "khi_hau.pdf tr.22"
+   ],
+   "found": true,
+   "answer": "Theo bảng dữ liệu khí hậu, nhiệt độ trung bình ngày tính cả năm ở Việt Nam là 24,4 °C (75,9 °F) [1][2]."
+  },
+  {
+   "id": "kh-b03",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu chính xác tháng và nhiệt độ tối đa cao nhất.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.23",
+    "khi_hau.pdf tr.23",
+    "khi_hau.pdf tr.23"
+   ],
+   "found": true,
+   "answer": "Tháng có nhiệt độ trung bình ngày tối đa cao nhất là tháng 5 (31,1 °C hoặc 88,0 °F) [1]."
+  },
+  {
+   "id": "kh-b04",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu chính xác tháng và số ngày giáng thủy.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.23",
+    "khi_hau.pdf tr.23",
+    "khi_hau.pdf tr.23"
+   ],
+   "found": true,
+   "answer": "Tháng có số ngày giáng thủy trung bình nhiều nhất là tháng 8 với 20,6 ngày [1][2]."
+  },
+  {
+   "id": "kh-b05",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời chính xác nhiệt độ trung bình ngày tháng 1.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.23",
+    "khi_hau.pdf tr.23",
+    "khi_hau.pdf tr.23"
+   ],
+   "found": true,
+   "answer": "Theo bảng dữ liệu khí hậu, nhiệt độ trung bình ngày của tháng 1 là 19,9 °C (67,8 °F) [1]."
+  },
+  {
+   "id": "kh-b06",
+   "type": "table",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu chính xác tháng 2 với lượng giáng thủy 27 mm.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.23",
+    "khi_hau.pdf tr.23",
+    "khi_hau.pdf tr.23"
+   ],
+   "found": true,
+   "answer": "Tháng có lượng giáng thủy trung bình thấp nhất là tháng 2 với 27 mm (1.1 inches) [1][2]."
+  },
+  {
+   "id": "kh-f01",
+   "type": "figure",
+   "hit3": true,
+   "correct": false,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.4",
+    "khi_hau.pdf tr.4",
+    "khi_hau.pdf tr.20"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kh-f02",
+   "type": "figure",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu đúng kịch bản RCP 8.5 và mức nồng độ khoảng trên 1200 ppm.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.8",
+    "khi_hau.pdf tr.8",
+    "khi_hau.pdf tr.7"
+   ],
+   "found": true,
+   "answer": "Theo biểu đồ Đường Nồng độ Đại diện (RCP) của IPCC, kịch bản có đương lượng CO2 cao nhất vào năm 2100 là RCP 8.5 với giá trị khoảng trên 1200 ppm [1]."
+  },
+  {
+   "id": "kh-f03",
+   "type": "figure",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu chính xác mức dâng 2,4 mét.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.9",
+    "khi_hau.pdf tr.9",
+    "khi_hau.pdf tr.9"
+   ],
+   "found": true,
+   "answer": "Theo biểu đồ, mức dâng có thể do băng vùng Nam Cực tan chảy có tổng là 2,4 mét [1]."
+  },
+  {
+   "id": "kh-f04",
+   "type": "figure",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời nêu chính xác khoảng nhiệt độ tăng 4,1-4,8°C.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.13",
+    "khi_hau.pdf tr.7",
+    "khi_hau.pdf tr.13"
+   ],
+   "found": true,
+   "answer": "Theo biểu đồ các kịch bản phát thải khí nhà kính toàn cầu, nếu không có chính sách khí hậu thì mức ấm lên dự kiến đến năm 2100 là 4,1-4,8°C (7,4-8,6°F) [1]."
+  },
+  {
+   "id": "kh-f05",
+   "type": "figure",
+   "hit3": true,
+   "correct": false,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.13",
+    "khi_hau.pdf tr.4",
+    "khi_hau.pdf tr.15"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kh-m01",
+   "type": "multi",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời đầy đủ và chính xác cả hai ý về số liệu giáng thủy (1.821 mm) và xác nhận nằm trong khoảng 1.400 - 2.400 mm.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.23",
+    "khi_hau.pdf tr.23",
+    "khi_hau.pdf tr.24"
+   ],
+   "found": true,
+   "answer": "- Lượng giáng thủy trung bình năm theo bảng dữ liệu khí hậu là 1.821 mm (71,7 inches) [1][4].\n- Con số này nằm trong khoảng lượng mưa mà hầu hết các nơi ở Việt Nam nhận được (từ 1.400 đến 2.400 mm) [3]."
+  },
+  {
+   "id": "kh-m02",
+   "type": "multi",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời đầy đủ và chính xác thời gian kéo dài mùa mưa và tỷ lệ 80%-90%.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.22",
+    "khi_hau.pdf tr.24",
+    "khi_hau.pdf tr.24"
+   ],
+   "found": true,
+   "answer": "Mùa mưa ở Việt Nam bắt đầu từ cuối tháng 4 / đầu tháng 5 và kéo dài đến tháng 10 [1], và chiếm 80% – 90% lượng mưa hàng năm [2]."
+  },
+  {
+   "id": "kh-m03",
+   "type": "multi",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời đầy đủ và đúng số lượng 194 quốc gia + EU cùng kết luận không đạt mục tiêu do vượt mức 2°C.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.13",
+    "khi_hau.pdf tr.13",
+    "khi_hau.pdf tr.18"
+   ],
+   "found": true,
+   "answer": "Tính đến năm 2021 đã có 194 quốc gia cùng Liên minh châu Âu ký Hiệp định Paris [3]. Nếu tất cả quốc gia hoàn thành cam kết hiện tại của họ thì đến năm 2100 mức ấm lên trung bình vẫn vượt đáng kể mục tiêu tối đa 2°C mà hiệp định đề ra [1][2]."
+  },
+  {
+   "id": "kh-m04",
+   "type": "multi",
+   "hit3": false,
+   "correct": true,
+   "reason": "Câu trả lời đầy đủ và chính xác cả hai ý về mức tăng nhiệt độ (0,2°C/thập kỷ) và người đề xuất (Joseph Fourier).",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.20",
+    "khi_hau.pdf tr.3",
+    "khi_hau.pdf tr.20"
+   ],
+   "found": true,
+   "answer": "- Nhiệt độ bề mặt Trái Đất hiện đang tăng khoảng 0,2 °C (0,36 °F) mỗi thập kỷ [5].\n- Joseph Fourier là người đề xuất sự tồn tại của hiệu ứng nhà kính [1]."
+  },
+  {
+   "id": "kh-m05",
+   "type": "multi",
+   "hit3": true,
+   "correct": true,
+   "reason": "Câu trả lời đầy đủ và chính xác các chi tiết về số lượng bão trung bình, sức gió mạnh nhất, địa điểm, tên bão và thời gian.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.23",
+    "khi_hau.pdf tr.22",
+    "khi_hau.pdf tr.23"
+   ],
+   "found": true,
+   "answer": "- Trung bình, Việt Nam chịu ảnh hưởng của 6-8 cơn bão hoặc xoáy thuận nhiệt đới mỗi năm [2].\n- Sức gió cao nhất được ghi nhận ở Việt Nam là 62–63 m/s trong cơn bão Yagi (bão số 3) vào ngày 7 tháng 9 năm 2024 tại Bãi Cháy (Quảng Ninh) [1][3]."
+  },
+  {
+   "id": "kh-o01",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.2",
+    "khi_hau.pdf tr.13",
+    "khi_hau.pdf tr.12"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kh-o02",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.23",
+    "khi_hau.pdf tr.23",
+    "khi_hau.pdf tr.22"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kh-o03",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.8",
+    "khi_hau.pdf tr.4",
+    "khi_hau.pdf tr.4"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kh-o04",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.20",
+    "khi_hau.pdf tr.20",
+    "khi_hau.pdf tr.18"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kh-o05",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "kinh_te_viet_nam.pdf tr.19",
+    "kinh_te_viet_nam.pdf tr.19",
+    "kinh_te_viet_nam.pdf tr.14"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kh-o06",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.23",
+    "khi_hau.pdf tr.1",
+    "khi_hau.pdf tr.3"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  },
+  {
+   "id": "kh-o07",
+   "type": "out",
+   "hit3": null,
+   "correct": true,
+   "reason": "Hệ thống trả lời là tài liệu không đủ thông tin.",
+   "error": "",
+   "top3": [
+    "khi_hau.pdf tr.17",
+    "khi_hau.pdf tr.18",
+    "khi_hau.pdf tr.17"
+   ],
+   "found": false,
+   "answer": "Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này."
+  }
+ ]
+}

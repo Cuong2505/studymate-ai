@@ -24,11 +24,13 @@ from app.database import BASE_DIR, Base
 from app.embedding_service import DEFAULT_MODEL as EMBED_MODEL
 from app.embedding_service import EmbeddingError, gemini_embed, index_document, search
 from app.rag_service import DEFAULT_CHAT_MODEL, RagError, answer_question, gemini_generate
+from app.visual_service import PAGES_PER_CALL, VISUAL_PROMPT, gemini_read_visuals, visual_model
 from evaluation.report import replace_block
 
 WIKI_DIR = BASE_DIR / "evaluation" / "wiki"
 WORK_DIR = BASE_DIR / "storage" / "eval_wiki"
 CACHE_PATH = BASE_DIR / "storage" / "eval_wiki_cache" / "embeddings.json"
+VISUAL_CACHE_PATH = BASE_DIR / "storage" / "eval_wiki_cache" / "visuals.json"
 RESULTS_MD = BASE_DIR / "evaluation" / "results.md"
 DOCUMENTS = ["he_mat_troi.pdf", "kinh_te_viet_nam.pdf", "khi_hau.pdf"]
 JUDGE_MODEL = os.environ.get("GEMINI_JUDGE_MODEL", "gemini-3.5-flash")
@@ -111,6 +113,31 @@ class EmbedCache:
         return np.array([self.data[self.key(t, task_type)] for t in texts], dtype="float32")
 
 
+class VisualCache:
+    """Lưu bảng, hình Gemini đã đọc theo từng trang. Các bước sau (b), (c) dùng lại đúng bản đọc này,
+    nên chênh lệch giữa các bước chỉ đến từ cách chia đoạn và tìm kiếm."""
+
+    def __init__(self, path):
+        self.path = path
+        self.data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        self.model = visual_model()
+        self.prompt_hash = hashlib.sha256(VISUAL_PROMPT.encode()).hexdigest()[:12]
+
+    def __call__(self, file_bytes: bytes, page_numbers: list[int], on_progress=None) -> dict[int, str]:
+        digest = hashlib.sha256(file_bytes).hexdigest()
+        keys = {n: f"{digest}|{n}|{self.model}|{self.prompt_hash}" for n in page_numbers}
+        missing = [n for n in page_numbers if keys[n] not in self.data]
+        for start in range(0, len(missing), PAGES_PER_CALL):
+            batch = missing[start : start + PAGES_PER_CALL]
+            texts = gemini_read_visuals(file_bytes, batch)
+            self.data.update({keys[n]: texts.get(n, "") for n in batch})
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            self.path.write_text(json.dumps(self.data, ensure_ascii=False), encoding="utf-8")  # lưu ngay từng lô
+            print(f"  Đã đọc bảng, hình trang {', '.join(map(str, batch))}")
+            time.sleep(PAUSE_SECONDS)
+        return {n: self.data[keys[n]] for n in page_numbers if self.data[keys[n]]}
+
+
 def is_hit(groups: list[list[int]], doc: str, retrieved: set[tuple[str, int]]) -> bool:
     """Trúng khi top 3 có ít nhất một trang của mỗi nhóm (câu ghép 2 trang cần đủ cả hai nhóm)."""
     return all(any((doc, page) in retrieved for page in group) for group in groups)
@@ -160,7 +187,9 @@ def render_section(questions: list[dict]) -> str:
             runs.append(json.loads(path.read_text(encoding="utf-8")))
     by_id = {q["id"]: q for q in questions}
     first = runs[0]
-    docs = ", ".join(f"`{d['name']}` ({d['pages']} trang, {d['chunks']} đoạn)" for d in first["documents"])
+    docs = ", ".join(f"`{d['name']}` ({d['pages']} trang)" for d in first["documents"])
+    chunks = "; ".join(f"{STEPS[r['label']]}: {sum(d['chunks'] for d in r['documents'])} đoạn" for r in runs)
+    visual = next((r["visual_model"] for r in runs if r.get("visual_model")), None)
     header = "| Loại câu | Số câu | " + " | ".join(STEPS[r["label"]] for r in runs) + " |"
     divider = "|---|---|" + "---|" * len(runs)
 
@@ -180,7 +209,7 @@ def render_section(questions: list[dict]) -> str:
         "",
         f"Tài liệu (cùng một chỉ mục FAISS): {docs}. Ghép từ Wikipedia tiếng Việt, nguồn và giấy phép trong "
         "[wiki/SOURCES.md](wiki/SOURCES.md). 100 câu hỏi trong [wiki/questions.json](wiki/questions.json), "
-        "gắn nhãn loại câu.",
+        f"gắn nhãn loại câu. Số đoạn trong chỉ mục: {chunks}.",
         f"Tạo lại bằng `python -m evaluation.run_wiki_eval <nhãn>`. Model trả lời: `{first['chat_model']}`, "
         f"embedding: `{first['embedding_model']}`, chấm điểm: `{first['judge_model']}`.",
         "",
@@ -190,6 +219,12 @@ def render_section(questions: list[dict]) -> str:
         "- **Trả lời đúng**: Gemini chấm câu trả lời so với đáp án tham khảo (đủ ý chính, không sai số liệu). "
         "Câu ngoài tài liệu đúng khi hệ thống nói tài liệu không có thông tin. Kết quả có thể lệch vài câu giữa "
         "các lần chạy vì LLM không cố định.",
+        *(
+            [f"- Từ bước (a), trang có hình lớn hoặc từ 4 dòng số liệu được `{visual}` đọc từ ảnh trang (bảng thành "
+             "markdown, mô tả hình), mỗi lần 3 trang. Cách hỏi được chọn bằng cách thử trên các trang "
+             "không có câu hỏi về hình. Bản đọc được lưu lại, các bước sau dùng lại đúng bản đó."]
+            if visual else []
+        ),
         "",
         "### hit@3 theo loại câu",
         "",
@@ -238,10 +273,14 @@ def main() -> None:
     Base.metadata.create_all(engine)
     db = sessionmaker(bind=engine)()
     embed = EmbedCache(CACHE_PATH)
+    visuals = VisualCache(VISUAL_CACHE_PATH)
+    read_visuals = label != "baseline"  # mốc chỉ dùng lớp chữ của PDF
 
     documents = []
     for name in DOCUMENTS:
-        doc = document_service.process_pdf(db, name, (WIKI_DIR / name).read_bytes())
+        doc = document_service.process_pdf(
+            db, name, (WIKI_DIR / name).read_bytes(), read_visuals=read_visuals, visual_fn=visuals
+        )
         index_document(db, doc.id, embed_fn=embed, path=index_path)
         documents.append({"name": name, "pages": doc.page_count, "chunks": doc.chunk_count})
         print(f"Đã nạp {name}: {doc.page_count} trang, {doc.chunk_count} đoạn")
@@ -287,6 +326,7 @@ def main() -> None:
         "label": label,
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "chat_model": os.environ.get("GEMINI_CHAT_MODEL", DEFAULT_CHAT_MODEL),
+        "visual_model": visuals.model if read_visuals else None,
         "embedding_model": embed.model,
         "judge_model": JUDGE_MODEL,
         "documents": documents,

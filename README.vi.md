@@ -42,6 +42,8 @@ Người học thường có nhiều tài liệu nhưng khó biết mình đã h
 
 **PDF scan (thử nghiệm):** trang không có lớp chữ được gửi cho Gemini đọc (OCR), mỗi lần 10 trang, có thử lại và model dự phòng khi Google quá tải.
 
+**Bảng và hình:** trang có hình lớn hoặc từ 4 dòng số liệu được gửi cho Gemini (mặc định dùng model trả lời, mỗi lần 3 trang, ảnh trang độ phân giải cao, suy nghĩ kỹ hơn). Bảng được chuyển thành markdown, hình được mô tả (nhãn, chú giải, giá trị đọc trên biểu đồ). Kết quả lưu thành các đoạn riêng cùng số trang nên câu trả lời vẫn trích đúng trang. Có thể tắt khi tải lên; trang scan không bị gửi lại. `gemini-3.5-flash` đọc được nhiều số liệu trên biểu đồ hơn nhưng gói miễn phí chỉ cho 20 lượt mỗi ngày.
+
 ## Công nghệ
 
 | Thành phần | Công nghệ |
@@ -83,6 +85,7 @@ flowchart LR
 | `app/config.py` | Đọc `.env`, tạo client Gemini |
 | `app/document_service.py` | Kiểm tra, trích chữ, chia đoạn, lưu, chặn trùng, xóa tài liệu |
 | `app/ocr_service.py` | Đọc chữ trang scan bằng Gemini |
+| `app/visual_service.py` | Tìm trang có bảng hoặc hình, nhờ Gemini đọc |
 | `app/embedding_service.py` | Tạo embedding, lưu/đọc FAISS, tìm kiếm |
 | `app/rag_service.py` | Hỏi đáp có trích nguồn |
 | `app/quiz_service.py` | Gợi ý chủ đề, sinh và kiểm tra câu hỏi, chấm điểm |
@@ -114,6 +117,7 @@ Tiến độ học được tính trực tiếp từ `user_answers` mỗi lần 
 ```mermaid
 flowchart LR
     A[PDF] --> B[Trích chữ từng trang] --> C[Chia đoạn 1000 ký tự,<br/>gối đầu 200] --> D[Embedding Gemini] --> E[(FAISS)]
+    A --> V[Trang có bảng hoặc hình:<br/>Gemini đọc ảnh trang] --> D
     Q[Câu hỏi] --> F[Embedding câu hỏi] --> G[Tìm 5 đoạn gần nhất] --> H[LLM trả lời<br/>chỉ dựa trên các đoạn] --> I[Câu trả lời + nguồn]
     E --> G
 ```
@@ -153,6 +157,7 @@ Mở `.env` và điền `GEMINI_API_KEY`. Không commit file `.env`.
 | `GEMINI_EMBEDDING_MODEL` | Không | `gemini-embedding-001` |
 | `GEMINI_CHAT_MODEL` | Không | `gemini-3.5-flash-lite` |
 | `GEMINI_OCR_MODEL` | Không | giống `GEMINI_CHAT_MODEL` (dự phòng: `gemini-3.5-flash`) |
+| `GEMINI_VISUAL_MODEL` | Không | giống `GEMINI_CHAT_MODEL` (dự phòng: `gemini-3.5-flash`) |
 
 ## Chạy ứng dụng
 
@@ -173,13 +178,13 @@ Khi bật, ứng dụng tự nạp 3 tài liệu mẫu, ẩn chức năng tải 
 
 ## Kiểm thử và đánh giá
 
-**Kiểm thử tự động** (79 test, không gọi API, Gemini được thay bằng hàm giả), GitHub Actions chạy lại mỗi lần push:
+**Kiểm thử tự động** (90 test, không gọi API, Gemini được thay bằng hàm giả), GitHub Actions chạy lại mỗi lần push:
 
 ```powershell
 python -m pytest
 ```
 
-Bao gồm: kiểm tra và trích chữ PDF, OCR trang scan (chia lô, thử lại, đổi model), chia đoạn, chặn tải trùng, tạo và nâng cấp database (kể cả khi nhiều phiên mở cùng lúc), ánh xạ ID FAISS ↔ chunk, tìm kiếm, hỏi đáp và trích nguồn, từ chối khi thiếu thông tin, kiểm tra câu hỏi quiz, chấm điểm, xóa tài liệu kèm dữ liệu liên quan, phân loại mức độ, gợi ý thay đổi theo kết quả mới, và chế độ demo (chạy giao diện bằng AppTest của Streamlit: tự nạp tài liệu mẫu, ẩn tải lên và xóa, giới hạn lượt mỗi phiên), và phần báo cáo đánh giá (cách tính hit@3 cho câu ghép 2 trang, giữ cả hai phần kết quả trong `results.md`).
+Bao gồm: kiểm tra và trích chữ PDF, OCR trang scan (chia lô, thử lại, đổi model), đọc bảng và hình (tìm trang, chia lô, lặp lại dòng tên cột khi bảng bị chia đoạn), chia đoạn, chặn tải trùng, tạo và nâng cấp database (kể cả khi nhiều phiên mở cùng lúc), ánh xạ ID FAISS ↔ chunk, tìm kiếm, hỏi đáp và trích nguồn, từ chối khi thiếu thông tin, kiểm tra câu hỏi quiz, chấm điểm, xóa tài liệu kèm dữ liệu liên quan, phân loại mức độ, gợi ý thay đổi theo kết quả mới, và chế độ demo (chạy giao diện bằng AppTest của Streamlit: tự nạp tài liệu mẫu, ẩn tải lên và xóa, giới hạn lượt mỗi phiên), và phần báo cáo đánh giá (cách tính hit@3 cho câu ghép 2 trang, giữ cả hai phần kết quả trong `results.md`).
 
 **Đánh giá với Gemini thật** trong `evaluation/`: 3 tài liệu (Python, SQL, mạng máy tính; 16 trang, 25 đoạn) nằm chung một chỉ mục FAISS, 40 câu hỏi có đáp án, 10 câu hỏi ngoài tài liệu (gồm cả câu gần chủ đề như FULL OUTER JOIN, 3NF, cổng FTP), quiz cho 6 chủ đề:
 
@@ -201,23 +206,25 @@ Kết quả lần chạy ngày 04/12/2026 (chi tiết từng câu và cách đo 
 
 Hai tài liệu SQL và mạng máy tính do tác giả biên soạn cho bộ đánh giá.
 
-**Bộ Wikipedia: tài liệu dài, có bảng và hình** trong `evaluation/wiki/`: 3 tài liệu ghép từ các bài Wikipedia tiếng Việt (Hệ Mặt Trời và Sao Mộc; Kinh tế Việt Nam; Biến đổi khí hậu và khí hậu Việt Nam), 76 trang, 394 đoạn trong một chỉ mục FAISS, 100 câu hỏi gắn nhãn loại câu. Câu trả lời được Gemini chấm so với đáp án tham khảo. Nguồn và giấy phép (CC BY-SA 4.0) trong [evaluation/wiki/SOURCES.md](evaluation/wiki/SOURCES.md).
+**Bộ Wikipedia: tài liệu dài, có bảng và hình** trong `evaluation/wiki/`: 3 tài liệu ghép từ các bài Wikipedia tiếng Việt (Hệ Mặt Trời và Sao Mộc; Kinh tế Việt Nam; Biến đổi khí hậu và khí hậu Việt Nam), 76 trang trong một chỉ mục FAISS (394 đoạn chữ; bước (a) thêm 66 đoạn bảng và hình), 100 câu hỏi gắn nhãn loại câu. Câu trả lời được Gemini chấm so với đáp án tham khảo. Nguồn và giấy phép (CC BY-SA 4.0) trong [evaluation/wiki/SOURCES.md](evaluation/wiki/SOURCES.md).
 
 ```powershell
 python -m evaluation.run_wiki_eval baseline
+python -m evaluation.run_wiki_eval a
 ```
 
-Mốc (hệ thống hiện tại), chạy ngày 06/12/2026; chi tiết từng câu và câu sai điển hình trong [evaluation/results.md](evaluation/results.md):
+Mốc (chỉ đọc chữ, chạy ngày 06/12/2026) và bước (a), khi Gemini đọc thêm các trang có bảng hoặc hình (chạy ngày 07/12/2026). Chi tiết từng câu và câu sai điển hình trong [evaluation/results.md](evaluation/results.md):
 
-| Loại câu | Số câu | Trang đúng trong top 3 (hit@3) | Trả lời đúng |
-|---|---|---|---|
-| Chữ thường | 30 | 29/30 | 30/30 |
-| Cần đọc bảng | 20 | 20/20 | 19/20 |
-| Cần đọc hình | 15 | 12/15 | 0/15 |
-| Ghép 2 trang | 15 | 11/15 | 10/15 |
-| Ngoài tài liệu | 20 | | 20/20 |
+| Loại câu | Số câu | hit@3, mốc | hit@3, (a) | Trả lời đúng, mốc | Trả lời đúng, (a) |
+|---|---|---|---|---|---|
+| Chữ thường | 30 | 29/30 | 29/30 | 30/30 | 30/30 |
+| Cần đọc bảng | 20 | 20/20 | 20/20 | 19/20 | 20/20 |
+| Cần đọc hình | 15 | 12/15 | 15/15 | 0/15 | 8/15 |
+| Ghép 2 trang | 15 | 11/15 | 11/15 | 10/15 | 11/15 |
+| Ngoài tài liệu | 20 | | | 20/20 | 20/20 |
+| **Tổng** | 100 | **72/80** | **75/80** | **79/100** | **89/100** |
 
-Hiện hệ thống chỉ đọc chữ của trang nên chưa thấy nội dung biểu đồ và hình. Các bước tiếp theo nhắm vào câu cần đọc hình và câu ghép 2 trang, đo trên cùng 100 câu hỏi.
+hit@3: trang chứa đáp án nằm trong 3 đoạn tìm được đầu tiên. Với (a), câu cần đọc hình từ 0/15 lên 8/15 câu đúng, các câu sai còn lại đều là từ chối trả lời chứ không đưa số sai. Đọc 64 trang được phát hiện mất khoảng 7 phút. Các bước tiếp theo (chia đoạn theo đề mục, tìm kiếm lai) nhắm vào câu ghép 2 trang, đo trên cùng 100 câu hỏi.
 
 ## Giới hạn và hướng phát triển
 
@@ -226,7 +233,7 @@ Hiện hệ thống chỉ đọc chữ của trang nên chưa thấy nội dung 
 
 **Hướng phát triển**
 - OCR tiếp tục từ trang bị lỗi thay vì làm lại từ đầu; đánh giá chất lượng OCR.
-- Xử lý tốt hơn bảng, hình và tài liệu dài (Gemini đọc trang có bảng hoặc hình, chia đoạn theo đề mục, tìm kiếm lai BM25 + embedding), đo từng bước trên bộ Wikipedia.
+- Xử lý tốt hơn tài liệu dài (chia đoạn theo đề mục, tìm kiếm lai BM25 + embedding), đo từng bước trên bộ Wikipedia.
 - Dùng LLM thứ hai để kiểm tra đáp án quiz có được tài liệu hỗ trợ không.
 
 ## Giấy phép

@@ -320,19 +320,28 @@ và gợi ý ôn tập.</div></div>""",
 
 
 # ---------------- Tài liệu ----------------
-def upload_document(uploaded):
+def upload_document(uploaded, read_visuals: bool):
     bar = None
 
-    def ocr_progress(done, total):
-        nonlocal bar
-        text = f"Đang nhận dạng chữ trong trang scan bằng Gemini: {done}/{total} trang"
-        bar = bar or st.progress(0.0)
-        bar.progress(done / total, text=text)
+    def progress(label):
+        def update(done, total):
+            nonlocal bar
+            bar = bar or st.progress(0.0)
+            bar.progress(done / total, text=f"{label}: {done}/{total} trang")
 
-    with st.spinner("Đang đọc tài liệu (PDF scan sẽ được nhận dạng chữ, có thể mất vài phút)..."):
+        return update
+
+    with st.spinner("Đang đọc tài liệu (trang scan, bảng và hình được Gemini đọc, có thể mất vài phút)..."):
         with SessionLocal() as db:
             try:
-                doc = process_pdf(db, uploaded.name, uploaded.getvalue(), on_ocr_progress=ocr_progress)
+                doc = process_pdf(
+                    db,
+                    uploaded.name,
+                    uploaded.getvalue(),
+                    on_ocr_progress=progress("Đang nhận dạng chữ trong trang scan bằng Gemini"),
+                    read_visuals=read_visuals,
+                    on_visual_progress=progress("Đang đọc bảng và hình bằng Gemini"),
+                )
             except DocumentError as exc:
                 st.error(str(exc))
                 return
@@ -370,10 +379,16 @@ with tab_docs:
         with st.container(border=True):
             st.subheader("Tải tài liệu mới")
             uploaded = st.file_uploader("Chọn file PDF", type=["pdf"])
+            read_visuals = st.checkbox(
+                "Đọc bảng và hình bằng Gemini (lâu hơn với tài liệu nhiều hình)",
+                value=True,
+                help="Trang có hình lớn hoặc nhiều dòng số liệu được gửi cho Gemini để chuyển bảng thành "
+                "markdown và mô tả hình. Kết quả thành các đoạn riêng, cùng số trang.",
+            )
             b1, b2, _ = st.columns([1, 1, 3])
             with b1:
                 if st.button("Xử lý tài liệu", type="primary", disabled=uploaded is None, width="stretch"):
-                    upload_document(uploaded)
+                    upload_document(uploaded, read_visuals)
             with b2:
                 sample_button("sample_docs")
 
