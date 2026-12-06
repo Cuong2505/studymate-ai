@@ -12,3 +12,4 @@ storage/eval_tmp/
 .streamlit/secrets.toml
 storage/wiki_cache/
 storage/eval_wiki/
+storage/eval_wiki_cache/

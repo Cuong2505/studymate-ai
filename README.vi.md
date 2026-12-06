@@ -173,13 +173,13 @@ Khi bật, ứng dụng tự nạp 3 tài liệu mẫu, ẩn chức năng tải 
 
 ## Kiểm thử và đánh giá
 
-**Kiểm thử tự động** (76 test, không gọi API, Gemini được thay bằng hàm giả), GitHub Actions chạy lại mỗi lần push:
+**Kiểm thử tự động** (79 test, không gọi API, Gemini được thay bằng hàm giả), GitHub Actions chạy lại mỗi lần push:
 
 ```powershell
 python -m pytest
 ```
 
-Bao gồm: kiểm tra và trích chữ PDF, OCR trang scan (chia lô, thử lại, đổi model), chia đoạn, chặn tải trùng, tạo và nâng cấp database (kể cả khi nhiều phiên mở cùng lúc), ánh xạ ID FAISS ↔ chunk, tìm kiếm, hỏi đáp và trích nguồn, từ chối khi thiếu thông tin, kiểm tra câu hỏi quiz, chấm điểm, xóa tài liệu kèm dữ liệu liên quan, phân loại mức độ, gợi ý thay đổi theo kết quả mới, và chế độ demo (chạy giao diện bằng AppTest của Streamlit: tự nạp tài liệu mẫu, ẩn tải lên và xóa, giới hạn lượt mỗi phiên).
+Bao gồm: kiểm tra và trích chữ PDF, OCR trang scan (chia lô, thử lại, đổi model), chia đoạn, chặn tải trùng, tạo và nâng cấp database (kể cả khi nhiều phiên mở cùng lúc), ánh xạ ID FAISS ↔ chunk, tìm kiếm, hỏi đáp và trích nguồn, từ chối khi thiếu thông tin, kiểm tra câu hỏi quiz, chấm điểm, xóa tài liệu kèm dữ liệu liên quan, phân loại mức độ, gợi ý thay đổi theo kết quả mới, và chế độ demo (chạy giao diện bằng AppTest của Streamlit: tự nạp tài liệu mẫu, ẩn tải lên và xóa, giới hạn lượt mỗi phiên), và phần báo cáo đánh giá (cách tính hit@3 cho câu ghép 2 trang, giữ cả hai phần kết quả trong `results.md`).
 
 **Đánh giá với Gemini thật** trong `evaluation/`: 3 tài liệu (Python, SQL, mạng máy tính; 16 trang, 25 đoạn) nằm chung một chỉ mục FAISS, 40 câu hỏi có đáp án, 10 câu hỏi ngoài tài liệu (gồm cả câu gần chủ đề như FULL OUTER JOIN, 3NF, cổng FTP), quiz cho 6 chủ đề:
 
@@ -201,6 +201,24 @@ Kết quả lần chạy ngày 04/12/2026 (chi tiết từng câu và cách đo 
 
 Hai tài liệu SQL và mạng máy tính do tác giả biên soạn cho bộ đánh giá.
 
+**Bộ Wikipedia: tài liệu dài, có bảng và hình** trong `evaluation/wiki/`: 3 tài liệu ghép từ các bài Wikipedia tiếng Việt (Hệ Mặt Trời và Sao Mộc; Kinh tế Việt Nam; Biến đổi khí hậu và khí hậu Việt Nam), 76 trang, 394 đoạn trong một chỉ mục FAISS, 100 câu hỏi gắn nhãn loại câu. Câu trả lời được Gemini chấm so với đáp án tham khảo. Nguồn và giấy phép (CC BY-SA 4.0) trong [evaluation/wiki/SOURCES.md](evaluation/wiki/SOURCES.md).
+
+```powershell
+python -m evaluation.run_wiki_eval baseline
+```
+
+Mốc (hệ thống hiện tại), chạy ngày 06/12/2026; chi tiết từng câu và câu sai điển hình trong [evaluation/results.md](evaluation/results.md):
+
+| Loại câu | Số câu | Trang đúng trong top 3 (hit@3) | Trả lời đúng |
+|---|---|---|---|
+| Chữ thường | 30 | 29/30 | 30/30 |
+| Cần đọc bảng | 20 | 20/20 | 19/20 |
+| Cần đọc hình | 15 | 12/15 | 0/15 |
+| Ghép 2 trang | 15 | 11/15 | 10/15 |
+| Ngoài tài liệu | 20 | | 20/20 |
+
+Hiện hệ thống chỉ đọc chữ của trang nên chưa thấy nội dung biểu đồ và hình. Các bước tiếp theo nhắm vào câu cần đọc hình và câu ghép 2 trang, đo trên cùng 100 câu hỏi.
+
 ## Giới hạn và hướng phát triển
 
 **Giới hạn hiện tại**
@@ -208,7 +226,7 @@ Hai tài liệu SQL và mạng máy tính do tác giả biên soạn cho bộ đ
 
 **Hướng phát triển**
 - OCR tiếp tục từ trang bị lỗi thay vì làm lại từ đầu; đánh giá chất lượng OCR.
-- Mở rộng bộ đánh giá với nhiều tài liệu dài hơn.
+- Xử lý tốt hơn bảng, hình và tài liệu dài (Gemini đọc trang có bảng hoặc hình, chia đoạn theo đề mục, tìm kiếm lai BM25 + embedding), đo từng bước trên bộ Wikipedia.
 - Dùng LLM thứ hai để kiểm tra đáp án quiz có được tài liệu hỗ trợ không.
 
 ## Giấy phép

@@ -175,13 +175,13 @@ The app then loads the 3 sample documents by itself, hides PDF upload and docume
 
 ## Testing and evaluation
 
-**Automated tests** (76 tests, no API calls: Gemini is replaced with fakes), also run by GitHub Actions on every push:
+**Automated tests** (79 tests, no API calls: Gemini is replaced with fakes), also run by GitHub Actions on every push:
 
 ```powershell
 python -m pytest
 ```
 
-They cover: PDF validation and text extraction, OCR of scanned pages (batching, retries, model fallback), chunking, duplicate blocking, database creation (also when several sessions start at once) and upgrades, the FAISS ID ↔ chunk mapping, search, Q&A and citations, refusing when information is missing, quiz question validation, scoring, deleting a document with its related data, mastery levels, suggestions changing with new results, and demo mode (the UI run with Streamlit's AppTest: sample loading, hidden upload and delete, per-session limits).
+They cover: PDF validation and text extraction, OCR of scanned pages (batching, retries, model fallback), chunking, duplicate blocking, database creation (also when several sessions start at once) and upgrades, the FAISS ID ↔ chunk mapping, search, Q&A and citations, refusing when information is missing, quiz question validation, scoring, deleting a document with its related data, mastery levels, suggestions changing with new results, and demo mode (the UI run with Streamlit's AppTest: sample loading, hidden upload and delete, per-session limits), and the evaluation report (hit@3 for two-page questions, keeping both evaluation sections in `results.md`).
 
 **Evaluation with real Gemini** in `evaluation/`: 3 documents (Python, SQL, computer networks; 16 pages, 25 chunks) in one shared FAISS index, 40 questions with expected answers, 10 questions not covered by the documents (including near-topic ones such as FULL OUTER JOIN, 3NF, FTP port), and quizzes for 6 topics:
 
@@ -203,6 +203,24 @@ Results of the run on 04/12/2026 (per-question details and how each metric is me
 
 The SQL and computer networks documents were written by the author for this evaluation.
 
+**Wikipedia set: long documents with tables and figures** in `evaluation/wiki/`: 3 documents merged from Vietnamese Wikipedia articles (Solar System and Jupiter; Economy of Vietnam; Climate change and the climate of Vietnam), 76 pages and 394 chunks in one FAISS index, and 100 questions labelled by type. Answers are graded by Gemini against reference answers. Sources and license (CC BY-SA 4.0) in [evaluation/wiki/SOURCES.md](evaluation/wiki/SOURCES.md).
+
+```powershell
+python -m evaluation.run_wiki_eval baseline
+```
+
+Baseline (the current system), run on 06/12/2026; per-question details and typical errors in [evaluation/results.md](evaluation/results.md):
+
+| Question type | Questions | Right page in the top 3 (hit@3) | Correct answers |
+|---|---|---|---|
+| Running text | 30 | 29/30 | 30/30 |
+| Table | 20 | 20/20 | 19/20 |
+| Figure | 15 | 12/15 | 0/15 |
+| Two pages | 15 | 11/15 | 10/15 |
+| Not in the documents | 20 | | 20/20 |
+
+Pages are read as text, so charts and pictures are not seen yet. The next steps target figures and two-page questions and are measured on the same 100 questions.
+
 ## Limitations and next steps
 
 **Current limitations**
@@ -210,7 +228,7 @@ The SQL and computer networks documents were written by the author for this eval
 
 **Next steps**
 - Resume OCR from the failed page instead of starting over; measure OCR quality.
-- Extend the evaluation set with more and longer documents.
+- Handle tables, figures and long documents better (Gemini reads pages that have tables or figures, chunks follow headings, hybrid BM25 + embedding search), measured step by step on the Wikipedia set.
 - Use a second LLM to check that quiz answers are supported by the documents.
 
 ## License

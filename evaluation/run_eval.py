@@ -22,6 +22,7 @@ from app.embedding_service import index_document, search
 from app.models import Topic
 from app.quiz_service import QuizError, generate_quiz
 from app.rag_service import DEFAULT_CHAT_MODEL, RagError, answer_question
+from evaluation.report import keep_block
 
 EVAL_DIR = BASE_DIR / "evaluation"
 WORK_DIR = BASE_DIR / "storage" / "eval_tmp"
@@ -221,7 +222,9 @@ def main() -> None:
         "Lỗi API không đo được: " + ("; ".join(api_errors) if api_errors else "không có") + ".",
         "",
     ]
-    (EVAL_DIR / "results.md").write_text("\n".join(lines), encoding="utf-8")
+    results_md = EVAL_DIR / "results.md"
+    old = results_md.read_text(encoding="utf-8") if results_md.exists() else ""
+    results_md.write_text(keep_block(old, "\n".join(lines)), encoding="utf-8")  # giữ phần bộ Wikipedia
     db.close()
     engine.dispose()
     print("Đã ghi evaluation/results.md")

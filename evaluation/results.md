@@ -129,3 +129,47 @@ Giới hạn: tài liệu vẫn ngắn (mỗi trang khoảng 1.000 ký tự) và
 Câu bị loại: không có.
 
 Lỗi API không đo được: không có.
+
+<!-- wiki-eval:start -->
+## Bộ đánh giá Wikipedia: tài liệu dài, có bảng và hình
+
+Tài liệu (cùng một chỉ mục FAISS): `he_mat_troi.pdf` (31 trang, 117 đoạn), `kinh_te_viet_nam.pdf` (20 trang, 172 đoạn), `khi_hau.pdf` (25 trang, 105 đoạn). Ghép từ Wikipedia tiếng Việt, nguồn và giấy phép trong [wiki/SOURCES.md](wiki/SOURCES.md). 100 câu hỏi trong [wiki/questions.json](wiki/questions.json), gắn nhãn loại câu.
+Tạo lại bằng `python -m evaluation.run_wiki_eval <nhãn>`. Model trả lời: `gemini-3.5-flash-lite`, embedding: `gemini-embedding-001`, chấm điểm: `gemini-3.5-flash`.
+
+Cách đo:
+- **hit@3**: 3 đoạn tìm được đầu tiên có trang chứa đáp án (đúng tài liệu). Câu ghép 2 trang chỉ tính trúng khi có đủ cả hai trang. Không tính cho câu ngoài tài liệu.
+- **Trả lời đúng**: Gemini chấm câu trả lời so với đáp án tham khảo (đủ ý chính, không sai số liệu). Câu ngoài tài liệu đúng khi hệ thống nói tài liệu không có thông tin. Kết quả có thể lệch vài câu giữa các lần chạy vì LLM không cố định.
+
+### hit@3 theo loại câu
+
+| Loại câu | Số câu | Mốc |
+|---|---|---|
+| Chữ thường | 30 | 29/30 (97%) |
+| Cần đọc bảng | 20 | 20/20 (100%) |
+| Cần đọc hình | 15 | 12/15 (80%) |
+| Ghép 2 trang | 15 | 11/15 (73%) |
+| **Tổng** | 80 | **72/80 (90%)** |
+
+### Tỷ lệ trả lời đúng theo loại câu
+
+| Loại câu | Số câu | Mốc |
+|---|---|---|
+| Chữ thường | 30 | 30/30 (100%) |
+| Cần đọc bảng | 20 | 19/20 (95%) |
+| Cần đọc hình | 15 | 0/15 (0%) |
+| Ghép 2 trang | 15 | 10/15 (67%) |
+| Ngoài tài liệu | 20 | 20/20 (100%) |
+| **Tổng** | 100 | **79/100 (79%)** |
+
+### Câu sai điển hình: Mốc (chạy lúc 2026-12-06 16:07 UTC)
+
+| Loại | Câu hỏi | Đáp án | Hệ thống trả lời | 3 đoạn tìm được | Lý do chấm |
+|---|---|---|---|---|---|
+| Cần đọc bảng | Tàu Pioneer 11 tiếp cận Sao Mộc gần nhất vào ngày nào và ở khoảng cách bao nhiêu? | Ngày 4 tháng 12 năm 1974, ở khoảng cách 34.000 km. | Tàu Pioneer 11 bay qua Sao Mộc gần nhất vào ngày 4 tháng 4 năm 1974 ở khoảng cách 34.000 km [1]. | he_mat_troi.pdf tr.28, he_mat_troi.pdf tr.28, he_mat_troi.pdf tr.29 | Sai thời gian: câu trả lời nêu ngày 4 tháng 4 năm 1974 thay vì ngày 4 tháng 12 năm 1974. |
+| Cần đọc hình | Theo biểu đồ tỷ lệ lạm phát của Việt Nam giai đoạn 1980–2010, năm nào lạm phát cao nhất và khoảng bao nhiêu phần trăm? | Năm 1986, khoảng 453,5%. | Lạm phát đầu những năm 80 là cao với 50%, đến năm 1985 là 587,2% [1]. Siêu lạm phát xuất hiện và kéo dài từ năm 1985 đến 1988 là từ 500% đến 800% [2]. | kinh_te_viet_nam.pdf tr.5, kinh_te_viet_nam.pdf tr.5, kinh_te_viet_nam.pdf tr.6 | Câu trả lời không chỉ ra đúng năm lạm phát cao nhất (1986) và con số tương ứng (khoảng 453,5%). |
+| Cần đọc hình | Hình minh họa quỹ đạo các hành tinh trong hệ Mặt Trời (phần nói về quỹ đạo) được lấy từ công cụ nào của NASA? | Eyes on the Solar System của NASA. | Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này. | he_mat_troi.pdf tr.4, he_mat_troi.pdf tr.2, he_mat_troi.pdf tr.25 | Hệ thống trả lời là tài liệu không đủ thông tin. |
+| Ghép 2 trang | Năm 2014 Việt Nam đứng thứ mấy về GDP theo IMF, và năm 2022 GDP danh nghĩa của Việt Nam xếp hạng mấy? | Năm 2014 đứng thứ 32; năm 2022 xếp hạng 36. | Dựa trên các tài liệu được cung cấp: - Năm 2014, Việt Nam đứng thứ 32 về xếp hạng GDP theo thống kê của IMF [2]. - Tài liệu không cung cấp thông tin về việc năm 2022 GDP danh nghĩa của Việt Nam xếp hạng mấy. | kinh_te_viet_nam.pdf tr.7, kinh_te_viet_nam.pdf tr.20, kinh_te_viet_nam.pdf tr.1 | Trả lời thiếu xếp hạng GDP năm 2022 (hạng 36) do bảo tài liệu không cung cấp. |
+| Ghép 2 trang | Tàu Voyager 1 chụp ảnh Vết Đỏ Lớn vào ngày nào, và nó tiếp cận Sao Mộc gần nhất vào ngày nào? | Chụp Vết Đỏ Lớn ngày 25 tháng 2 năm 1979; tiếp cận gần nhất ngày 5 tháng 3 năm 1979 (349.000 km). | Tài liệu đã tải không có đủ thông tin để trả lời câu hỏi này. | he_mat_troi.pdf tr.20, he_mat_troi.pdf tr.28, he_mat_troi.pdf tr.28 | Hệ thống trả lời là tài liệu không đủ thông tin. |
+
+Lỗi API không đo được: không có.
+<!-- wiki-eval:end -->
