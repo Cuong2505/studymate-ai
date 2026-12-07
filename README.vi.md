@@ -231,7 +231,8 @@ hit@3: trang chứa đáp án nằm trong 3 đoạn tìm được đầu tiên. 
 ## Giới hạn và hướng phát triển
 
 **Giới hạn hiện tại**
-- Bộ đánh giá còn nhỏ.
+- Mỗi bước trên bộ Wikipedia chỉ chạy một lần và do Gemini chấm, nên kết quả có thể lệch vài câu.
+- Câu chỉ có đáp án trong biểu đồ hoặc hình mới đúng 8/15, câu ghép 2 trang 11/15.
 
 **Hướng phát triển**
 - OCR tiếp tục từ trang bị lỗi thay vì làm lại từ đầu; đánh giá chất lượng OCR.

@@ -233,7 +233,8 @@ hit@3: the page with the answer is among the 3 chunks found first. With (a), fig
 ## Limitations and next steps
 
 **Current limitations**
-- The evaluation set is small.
+- Each step on the Wikipedia set was run once and graded by Gemini, so results can be off by a few questions.
+- Questions answerable only from a chart or picture are still only 8/15 correct, and two-page questions 11/15.
 
 **Next steps**
 - Resume OCR from the failed page instead of starting over; measure OCR quality.
