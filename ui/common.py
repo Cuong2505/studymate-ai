@@ -54,6 +54,12 @@ h1, h2, h3, h4 {letter-spacing: -0.015em;}
 [class*="st-key-card"] {border-radius: 1rem;}
 [data-testid="stMetric"] {padding: 1rem 1.15rem;}
 [data-testid="stMetricValue"] {color: #4F46E5; font-weight: 700;}
+/* Màn hình hẹp (laptop nhỏ, máy tính bảng): bớt lề, số nhỏ lại, nhãn xuống dòng thay vì bị cắt thành "..." */
+[data-testid="stMetricLabel"] [data-testid="stMarkdownContainer"], [data-testid="stMetricLabel"] p {white-space: normal;}
+@media (max-width: 1280px) {
+  [data-testid="stMetric"] {padding: .25rem .3rem;}
+  [data-testid="stMetricValue"] {font-size: 1.75rem;}
+}
 [data-testid="stExpander"] details {background: #FFFFFF;}
 [data-testid="stChatMessage"] {
   background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 1rem;
