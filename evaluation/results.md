@@ -2,7 +2,7 @@
 
 Chạy lúc 2026-12-03 18:09 UTC. Model trả lời: `gemini-3.5-flash-lite`, model embedding: `gemini-embedding-001`.
 Tài liệu (3 file, tổng 25 đoạn, cùng nằm trong một chỉ mục FAISS): `python_co_ban.pdf` (4 trang, 4 đoạn), `sql_co_ban.pdf` (6 trang, 12 đoạn), `mang_may_tinh.pdf` (6 trang, 9 đoạn).
-`python_co_ban.pdf` là tài liệu mẫu ban đầu; `sql_co_ban.pdf` và `mang_may_tinh.pdf` do tác giả dự án biên soạn cho bộ đánh giá (nguồn HTML trong `evaluation/sources/`).
+`python_co_ban.pdf` là tài liệu mẫu ban đầu; `sql_co_ban.pdf` và `mang_may_tinh.pdf` soạn với trợ giúp của AI cho bộ đánh giá, tác giả kiểm tra lại (nguồn HTML trong `evaluation/sources/`).
 Tạo lại file này bằng `python -m evaluation.run_eval`. Kết quả có thể khác nhau giữa các lần chạy vì LLM không cố định.
 
 ## Tóm tắt
@@ -35,7 +35,7 @@ Tạo lại file này bằng `python -m evaluation.run_eval`. Kết quả có th
 - **Quiz**: mỗi chủ đề ứng với một trang. Đếm câu qua được bước kiểm tra và câu có đoạn nguồn thuộc đúng tài liệu, đúng trang. Tính đúng đắn của đáp án quiz chưa được đo tự động, cần đọc bảng bên dưới.
 - Câu bị lỗi API (Google quá tải) sau 3 lần thử không được tính vào tỷ lệ và được liệt kê ở cuối.
 
-Giới hạn: tài liệu vẫn ngắn (mỗi trang khoảng 1.000 ký tự) và câu hỏi do tác giả tự đặt, nên số liệu này chưa đại diện cho giáo trình dài hay câu hỏi tự do của người học.
+Giới hạn: tài liệu vẫn ngắn (mỗi trang khoảng 1.000 ký tự) và câu hỏi soạn với trợ giúp của AI (tác giả kiểm tra lại), nên số liệu này chưa đại diện cho giáo trình dài hay câu hỏi tự do của người học.
 
 ## Chi tiết hỏi đáp
 

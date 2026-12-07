@@ -206,7 +206,7 @@ Kết quả lần chạy ngày 04/12/2026 (chi tiết từng câu và cách đo 
 | Câu quiz hợp lệ / yêu cầu | 24/24 |
 | Câu quiz có nguồn đúng tài liệu và trang của chủ đề | 24/24 |
 
-Hai tài liệu SQL và mạng máy tính do tác giả biên soạn cho bộ đánh giá.
+Hai tài liệu SQL, mạng máy tính và bộ câu hỏi được soạn với trợ giúp của AI, tác giả kiểm tra lại.
 
 **Bộ Wikipedia: tài liệu dài, có bảng và hình** trong `evaluation/wiki/`: 3 tài liệu ghép từ các bài Wikipedia tiếng Việt (Hệ Mặt Trời và Sao Mộc; Kinh tế Việt Nam; Biến đổi khí hậu và khí hậu Việt Nam), 76 trang trong một chỉ mục FAISS (394 đoạn chữ; bước (a) thêm 66 đoạn bảng và hình), 100 câu hỏi gắn nhãn loại câu. Câu trả lời được Gemini chấm so với đáp án tham khảo. Nguồn và giấy phép (CC BY-SA 4.0) trong [evaluation/wiki/SOURCES.md](evaluation/wiki/SOURCES.md).
 

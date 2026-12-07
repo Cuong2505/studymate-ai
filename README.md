@@ -208,7 +208,7 @@ Results of the run on 04/12/2026 (per-question details and how each metric is me
 | Valid quiz questions / requested | 24/24 |
 | Quiz questions sourced from the topic's document and page | 24/24 |
 
-The SQL and computer networks documents were written by the author for this evaluation.
+The SQL and computer networks documents and the questions were drafted with an AI assistant, reviewed by the author.
 
 **Wikipedia set: long documents with tables and figures** in `evaluation/wiki/`: 3 documents merged from Vietnamese Wikipedia articles (Solar System and Jupiter; Economy of Vietnam; Climate change and the climate of Vietnam), 76 pages in one FAISS index (394 chunks of text; step (a) adds 66 chunks for tables and figures), and 100 questions labelled by type. Answers are graded by Gemini against reference answers. Sources and license (CC BY-SA 4.0) in [evaluation/wiki/SOURCES.md](evaluation/wiki/SOURCES.md).
 
