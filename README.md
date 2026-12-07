@@ -9,6 +9,8 @@ A personalized study assistant: upload PDF documents, ask questions and get answ
 
 **Live demo:** [studymate-ai-demo.streamlit.app](https://studymate-ai-demo.streamlit.app), running in demo mode (3 sample documents, 10 questions and 2 quiz generations per session). If nobody has opened it for a while, it may take a moment to wake up.
 
+**Result:** on 100 questions about 3 long Wikipedia documents (76 pages), having Gemini read tables and figures raised correct answers from 79/100 to 89/100, and on questions answerable only from a chart or picture from 0/15 to 8/15 ([details](#testing-and-evaluation)).
+
 The interface and the sample documents are in Vietnamese.
 
 ![Demo: asking a question with a cited source, taking a quiz, checking progress](screenshots/demo.gif)

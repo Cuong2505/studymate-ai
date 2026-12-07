@@ -9,6 +9,8 @@ Hệ thống học tập cá nhân hóa: tải tài liệu PDF, hỏi đáp có 
 
 **Dùng thử:** [studymate-ai-demo.streamlit.app](https://studymate-ai-demo.streamlit.app), chạy ở chế độ demo (3 tài liệu mẫu, mỗi phiên hỏi 10 câu và tạo quiz 2 lần). Nếu lâu không có người mở, app cần một lúc để khởi động lại.
 
+**Kết quả:** trên 100 câu hỏi từ 3 tài liệu Wikipedia dài (76 trang), cho Gemini đọc bảng và hình nâng số câu trả lời đúng từ 79/100 lên 89/100, riêng câu chỉ có đáp án trong biểu đồ hoặc hình từ 0/15 lên 8/15 ([chi tiết](#kiểm-thử-và-đánh-giá)).
+
 ![Demo: hỏi đáp có trích nguồn, làm quiz, xem tiến độ](screenshots/demo.gif)
 
 *Quay ở chế độ demo, Gemini trả lời thật.*
