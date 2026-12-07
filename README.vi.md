@@ -7,13 +7,13 @@
 
 Hệ thống học tập cá nhân hóa: tải tài liệu PDF, hỏi đáp có trích nguồn, sinh quiz trắc nghiệm, chấm điểm, theo dõi tiến độ theo chủ đề và gợi ý ôn tập.
 
-**Dùng thử:** [studymate-ai-demo.streamlit.app](https://studymate-ai-demo.streamlit.app), chạy ở chế độ demo (3 tài liệu mẫu, mỗi phiên hỏi 10 câu và tạo quiz 2 lần). Nếu lâu không có người mở, app cần một lúc để khởi động lại.
+**Dùng thử:** [studymate-ai-demo.streamlit.app](https://studymate-ai-demo.streamlit.app), chạy ở chế độ demo (8 tài liệu mẫu kèm lịch sử làm bài mẫu, mỗi phiên hỏi 10 câu và tạo quiz 2 lần). Nếu lâu không có người mở, app cần một lúc để khởi động lại.
 
 **Kết quả:** trên 100 câu hỏi từ 3 tài liệu Wikipedia dài (76 trang), cho Gemini đọc bảng và hình nâng số câu trả lời đúng từ 79/100 lên 89/100, riêng câu chỉ có đáp án trong biểu đồ hoặc hình từ 0/15 lên 8/15 ([chi tiết](#kiểm-thử-và-đánh-giá)).
 
 ![Demo: hỏi về một bảng trong tài liệu, mở nguồn trích dẫn, làm quiz, xem phân tích học tập](screenshots/demo.gif)
 
-*Quay trên một bản sao chạy trên máy ở chế độ đầy đủ, Gemini trả lời thật. Bản dùng thử online chạy ở chế độ demo (3 tài liệu mẫu).*
+*Quay trên một bản sao chạy trên máy ở chế độ đầy đủ, Gemini trả lời thật. Bản dùng thử online bắt đầu từ cùng dữ liệu này, ở chế độ demo.*
 
 > *GIF và ảnh chụp dùng dữ liệu minh họa: tài liệu gồm các PDF mẫu của dự án và 3 tài liệu Wikipedia của bộ đánh giá; câu hỏi quiz do Gemini sinh và được hệ thống chấm thật, còn câu trả lời do script chọn để tạo lịch sử học mẫu.*
 
@@ -39,7 +39,7 @@ Người học thường có nhiều tài liệu nhưng khó biết mình đã h
 |---|---|
 | Tổng quan | Chỉ số liệu thật: số tài liệu, chủ đề đã luyện, số lần làm quiz, tỷ lệ đúng chung, và biểu đồ điểm quiz theo thời gian. |
 | Tài liệu | Tải PDF (kiểm tra đuôi file, dung lượng ≤ 50 MB, file PDF thật, chưa tải trùng). Trích chữ từng trang, chia đoạn có phần gối đầu, tạo embedding. Liệt kê tài liệu kèm số trang và số đoạn, xem lại từng đoạn, xóa tài liệu (kèm chủ đề, câu hỏi, lịch sử liên quan). Nút **Dùng 3 tài liệu mẫu** (Python, SQL, Mạng máy tính) để thử ngay. |
-| Hỏi đáp | Trò chuyện về tài liệu; mỗi câu hỏi được trả lời độc lập, không dựa vào các câu trước. Câu trả lời ghi nguồn dạng `[n]` kèm tên file và số trang, bấm vào từng nguồn để xem đoạn gốc. Câu hỏi gợi ý cho tài liệu mẫu lấy từ bộ đánh giá. Nếu tài liệu không có thông tin, hệ thống nói rõ thay vì đoán. |
+| Hỏi đáp | Trò chuyện về tài liệu; mỗi câu hỏi được trả lời độc lập, không dựa vào các câu trước. Câu trả lời ghi nguồn dạng `[n]` kèm tên file và số trang, bấm vào từng nguồn để xem đoạn gốc. Câu hỏi gợi ý lấy từ các bộ đánh giá (với tài liệu Wikipedia là câu hỏi về bảng số liệu). Nếu tài liệu không có thông tin, hệ thống nói rõ thay vì đoán. |
 | Quiz | AI gợi ý chủ đề cho tài liệu. Chọn chủ đề, số câu (1–10), độ khó (Dễ / Trung bình / Khó). Câu hỏi được kiểm tra trước khi lưu. Làm bài, chấm điểm, xem đáp án, giải thích, trang nguồn và lịch sử. |
 | Phân tích học tập | Tỷ lệ đúng và mức độ theo chủ đề (Cần cải thiện / Đang tiến bộ / Tốt / Thành thạo), gợi ý ôn tập kèm trang cần đọc lại. |
 
@@ -181,17 +181,17 @@ GEMINI_API_KEY = "khóa của bạn"
 STUDYMATE_DEMO = true
 ```
 
-Khi bật, ứng dụng tự nạp 3 tài liệu mẫu, ẩn chức năng tải PDF lên và xóa tài liệu, mỗi phiên được hỏi 10 câu và tạo quiz 2 lần. Khóa Gemini lấy từ `st.secrets`, không cần `.env`.
+Khi bật, ứng dụng bắt đầu từ dữ liệu làm sẵn trong [`demo_seed/`](demo_seed/README.md): 8 tài liệu và lịch sử làm bài mẫu như trong ảnh, kèm sẵn embedding nên không cần gọi Gemini lúc khởi động (nếu thiếu thư mục này, ứng dụng xử lý 3 PDF mẫu). Ứng dụng ẩn chức năng tải PDF lên và xóa tài liệu, mỗi phiên được hỏi 10 câu và tạo quiz 2 lần. Khóa Gemini lấy từ `st.secrets`, không cần `.env`.
 
 ## Kiểm thử và đánh giá
 
-**Kiểm thử tự động** (96 test, không gọi API, Gemini được thay bằng hàm giả), GitHub Actions chạy lại mỗi lần push:
+**Kiểm thử tự động** (98 test, không gọi API, Gemini được thay bằng hàm giả), GitHub Actions chạy lại mỗi lần push:
 
 ```powershell
 python -m pytest
 ```
 
-Bao gồm: kiểm tra và trích chữ PDF, OCR trang scan (chia lô, thử lại, đổi model), đọc bảng và hình (tìm trang, chia lô, lặp lại dòng tên cột khi bảng bị chia đoạn), chia đoạn, chặn tải trùng, tạo và nâng cấp database (kể cả khi nhiều phiên mở cùng lúc), ánh xạ ID FAISS ↔ chunk, tìm kiếm, hỏi đáp và trích nguồn, từ chối khi thiếu thông tin, kiểm tra câu hỏi quiz, chấm điểm, xóa tài liệu kèm dữ liệu liên quan, phân loại mức độ, gợi ý thay đổi theo kết quả mới, và giao diện (chạy bằng AppTest của Streamlit: mọi trang ở cả hai chế độ, thanh bên, tự nạp tài liệu mẫu ở chế độ demo, ẩn tải lên và xóa, giới hạn lượt mỗi phiên, nguồn trích dẫn và câu hỏi gợi ý, kết quả quiz cập nhật Tổng quan và Phân tích học tập), và phần báo cáo đánh giá (cách tính hit@3 cho câu ghép 2 trang, giữ cả hai phần kết quả trong `results.md`).
+Bao gồm: kiểm tra và trích chữ PDF, OCR trang scan (chia lô, thử lại, đổi model), đọc bảng và hình (tìm trang, chia lô, lặp lại dòng tên cột khi bảng bị chia đoạn), chia đoạn, chặn tải trùng, tạo và nâng cấp database (kể cả khi nhiều phiên mở cùng lúc), ánh xạ ID FAISS ↔ chunk, tìm kiếm, hỏi đáp và trích nguồn, từ chối khi thiếu thông tin, kiểm tra câu hỏi quiz, chấm điểm, xóa tài liệu kèm dữ liệu liên quan, phân loại mức độ, gợi ý thay đổi theo kết quả mới, và giao diện (chạy bằng AppTest của Streamlit: mọi trang ở cả hai chế độ, thanh bên, bản demo bắt đầu từ dữ liệu làm sẵn và không bao giờ thay database có tài liệu khác, tự nạp tài liệu mẫu ở chế độ demo, ẩn tải lên và xóa, giới hạn lượt mỗi phiên, nguồn trích dẫn và câu hỏi gợi ý, kết quả quiz cập nhật Tổng quan và Phân tích học tập), và phần báo cáo đánh giá (cách tính hit@3 cho câu ghép 2 trang, giữ cả hai phần kết quả trong `results.md`).
 
 **Đánh giá với Gemini thật** trong `evaluation/`: 3 tài liệu (Python, SQL, mạng máy tính; 16 trang, 25 đoạn) nằm chung một chỉ mục FAISS, 40 câu hỏi có đáp án, 10 câu hỏi ngoài tài liệu (gồm cả câu gần chủ đề như FULL OUTER JOIN, 3NF, cổng FTP), quiz cho 6 chủ đề:
 
