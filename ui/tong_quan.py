@@ -7,6 +7,7 @@ import streamlit as st
 from app import database
 from app.analytics_service import score_history, topic_progress
 from app.document_service import list_documents
+from app.models import QuizAttempt
 from ui.common import PAGES, is_demo, local_time, page_header, sample_button
 
 
@@ -20,9 +21,10 @@ def score_chart(history):
         .encode(
             x=x,
             y=alt.Y("diem:Q", title="Điểm (%)", scale=y_scale),
-            color=alt.Color("chu_de:N", title="Chủ đề", legend=alt.Legend(orient="bottom", labelLimit=0, columns=4)),
+            color=alt.Color("tai_lieu:N", title="Tài liệu", legend=alt.Legend(orient="bottom", labelLimit=0, columns=4)),
             tooltip=[
                 alt.Tooltip("thoi_gian:N", title="Thời gian"),
+                alt.Tooltip("tai_lieu:N", title="Tài liệu"),
                 alt.Tooltip("chu_de:N", title="Chủ đề"),
                 alt.Tooltip("diem:Q", title="Điểm (%)"),
             ],
@@ -50,6 +52,10 @@ with database.SessionLocal() as db:
     documents = list_documents(db)
     progress = topic_progress(db)
     history = score_history(db)
+    # Tài liệu của từng lần làm bài, để tô màu biểu đồ theo tài liệu (ít màu hơn theo chủ đề)
+    doc_at = {a.created_at: a.topic.document.filename for a in db.query(QuizAttempt)}
+for h in history:
+    h["tai_lieu"] = doc_at.get(h["thoi_gian"], "")
 
 done = [p for p in progress if p.total_answers]
 answers = sum(p.total_answers for p in done)
@@ -84,7 +90,7 @@ if not documents:
 with st.container(border=True, key="card-chart"):
     st.markdown("#### :material/show_chart: Điểm theo thời gian")
     if history:
-        st.caption("Mỗi chấm là một lần làm bài, màu theo chủ đề. Đường nét đứt là tỷ lệ đúng cộng dồn.")
+        st.caption("Mỗi chấm là một lần làm bài, màu theo tài liệu. Đường nét đứt là tỷ lệ đúng cộng dồn.")
         st.altair_chart(score_chart(history), width="stretch")
     else:
         st.caption("Chưa có lần làm bài nào. Biểu đồ hiện sau bài quiz đầu tiên.")
