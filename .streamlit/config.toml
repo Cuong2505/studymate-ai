@@ -2,12 +2,24 @@
 # Khớp với MAX_FILE_SIZE_MB trong app/document_service.py
 maxUploadSize = 50
 
+[client]
+# Ẩn menu và nút Deploy tiếng Anh của Streamlit ở góc trên
+toolbarMode = "minimal"
+
 [theme]
 base = "light"
 primaryColor = "#4F46E5"
-backgroundColor = "#F7F8FC"
-secondaryBackgroundColor = "#EEF0FA"
-textColor = "#1E1B4B"
-borderColor = "#E2E5F1"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#0F172A"
+linkColor = "#4F46E5"
+violetColor = "#7C3AED"
+borderColor = "#E2E8F0"
+showSidebarBorder = true
 baseRadius = "0.75rem"
-font = "sans-serif"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+chartCategoricalColors = ["#4F46E5", "#7C3AED", "#0EA5E9", "#14B8A6", "#F59E0B", "#EC4899", "#64748B", "#84CC16"]
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F8FAFC"
