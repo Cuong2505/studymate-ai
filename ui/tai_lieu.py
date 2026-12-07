@@ -61,7 +61,7 @@ demo = is_demo()
 
 if demo:
     st.info(
-        "Bản demo dùng 3 tài liệu mẫu có sẵn, không cho tải PDF lên hay xóa tài liệu. Muốn dùng tài liệu của bạn, "
+        "Bản demo dùng các tài liệu mẫu có sẵn, không cho tải PDF lên hay xóa tài liệu. Muốn dùng tài liệu của bạn, "
         f"hãy chạy ứng dụng trên máy theo hướng dẫn ở [GitHub]({REPO_URL}).",
         icon=":material/lock:",
     )

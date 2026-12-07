@@ -7,8 +7,12 @@ thay được chúng bằng hàm giả.
 
 import json
 import os
+import shutil
+import sqlite3
 import threading
+from contextlib import closing
 from datetime import timezone
+from pathlib import Path
 
 import streamlit as st
 
@@ -20,8 +24,15 @@ from app.embedding_service import EmbeddingError
 DEMO_LIMITS = {"questions": 10, "quizzes": 2}  # số lượt mỗi phiên ở bản demo
 REPO_URL = "https://github.com/Cuong2505/studymate-ai"
 SAMPLE_DIR = BASE_DIR / "evaluation" / "data"  # tài liệu mẫu đi kèm dự án
+SEED_DIR = BASE_DIR / "demo_seed"  # dữ liệu làm sẵn cho bản demo, xem demo_seed/README.md
 DATASET_FILE = BASE_DIR / "evaluation" / "dataset.json"  # câu hỏi gợi ý lấy từ bộ đánh giá
+WIKI_QUESTIONS_FILE = BASE_DIR / "evaluation" / "wiki" / "questions.json"
 UI_DIR = BASE_DIR / "ui"
+
+DEMO_HISTORY_NOTE = (
+    ":material/info: Bản demo: các lần làm bài có sẵn là dữ liệu mẫu (câu hỏi do Gemini sinh, hệ thống chấm thật, "
+    "đáp án do script chọn). Bài bạn làm được thêm vào lịch sử dùng chung này."
+)
 
 # Đường dẫn file của từng trang (tính từ streamlit_app.py), dùng cho st.navigation và st.page_link.
 PAGES = {
@@ -179,8 +190,8 @@ def render_sidebar(demo: bool):
                     left, limit = max(quota_left(kind), 0), DEMO_LIMITS[kind]
                     st.progress(left / limit, text=f"{label} còn lại: {left}/{limit}")
                 st.caption(
-                    "Dùng 3 tài liệu mẫu, không tải lên hay xóa. Lịch sử làm bài dùng chung cho mọi người xem "
-                    "và mất khi ứng dụng khởi động lại."
+                    "Dùng tài liệu mẫu có sẵn, không tải lên hay xóa. Lịch sử làm bài dùng chung cho mọi người xem "
+                    "và trở về dữ liệu mẫu khi ứng dụng khởi động lại."
                 )
             else:
                 st.badge("Đầy đủ", icon=":material/verified:", color="green")
@@ -189,22 +200,67 @@ def render_sidebar(demo: bool):
 
 
 # ---------------- Tài liệu mẫu ----------------
+def document_hashes(db_file: Path) -> set[str]:
+    """Mã băm các tài liệu trong một file database (tập rỗng nếu chưa có file hoặc chưa có bảng)."""
+    if not db_file.exists():
+        return set()
+    try:
+        with closing(sqlite3.connect(db_file)) as con:
+            return {row[0] for row in con.execute("SELECT file_hash FROM documents")}
+    except sqlite3.Error:
+        return set()
+
+
+def restore_demo_seed() -> bool:
+    """Bản demo: chép database và chỉ mục FAISS làm sẵn trong demo_seed/ vào thay database hiện tại.
+
+    Chỉ chép khi database chưa có gì hoặc chỉ có các PDF mẫu của evaluation/data (bản demo cũ),
+    database có tài liệu khác thì không bao giờ bị thay. Embedding đã có sẵn trong chỉ mục nên
+    không tốn lượt gọi Gemini. Gọi bên trong shared_lock(). Trả về True nếu đã chép.
+    """
+    seed_db, seed_index = SEED_DIR / "seed.db", SEED_DIR / "seed.faiss"
+    if not (seed_db.exists() and seed_index.exists()):
+        return False
+    engine = database.SessionLocal.kw["bind"]  # lấy từ SessionLocal để test trỏ được sang database tạm
+    db_file = Path(engine.url.database)
+    current = document_hashes(db_file)
+    samples = {file_sha256(path.read_bytes()) for path in SAMPLE_DIR.glob("*.pdf")}
+    if not current <= samples or document_hashes(seed_db) <= current:
+        return False
+    engine.dispose()  # đóng các kết nối đang mở tới file database cũ
+    try:
+        # Chép database trước: nếu chép chỉ mục bị lỗi, prepare_demo sẽ tạo lại embedding còn thiếu.
+        for source, target in ((seed_db, db_file), (seed_index, Path(embedding_service.INDEX_PATH))):
+            target.parent.mkdir(parents=True, exist_ok=True)
+            temp = target.with_name(target.name + ".tmp")
+            try:
+                shutil.copyfile(source, temp)
+                os.replace(temp, target)  # thay cả file một lần, không ghi đè dần lên file đang mở
+            finally:
+                temp.unlink(missing_ok=True)
+    except OSError:
+        return False
+    return True
+
+
 def prepare_demo():
-    """Bản demo: thêm tài liệu mẫu còn thiếu và tạo embedding cho tài liệu chưa có trong FAISS.
+    """Bản demo: dùng dữ liệu làm sẵn, rồi thêm tài liệu mẫu còn thiếu và tạo embedding cho đoạn chưa có trong FAISS.
 
     Ổ đĩa trên Streamlit Cloud bị xóa khi ứng dụng khởi động lại, nên người xem đầu tiên
-    sau mỗi lần khởi động sẽ nạp lại tài liệu mẫu. Lần tạo embedding trước bị lỗi thì lần sau làm lại.
+    sau mỗi lần khởi động sẽ nạp lại dữ liệu mẫu. Lần tạo embedding trước bị lỗi thì lần sau làm lại.
     """
-    with shared_lock(), database.SessionLocal() as db:
-        known = {d.file_hash for d in document_service.list_documents(db)}
-        for path in sorted(SAMPLE_DIR.glob("*.pdf")):
-            data = path.read_bytes()
-            if file_sha256(data) not in known:
-                document_service.process_pdf(db, path.name, data)
-        indexed = embedding_service.indexed_ids()
-        for doc in document_service.list_documents(db):
-            if any(chunk.id not in indexed for chunk in doc.chunks):
-                embedding_service.index_document(db, doc.id)
+    with shared_lock():
+        restore_demo_seed()
+        with database.SessionLocal() as db:
+            known = {d.file_hash for d in document_service.list_documents(db)}
+            for path in sorted(SAMPLE_DIR.glob("*.pdf")):
+                data = path.read_bytes()
+                if file_sha256(data) not in known:
+                    document_service.process_pdf(db, path.name, data)
+            indexed = embedding_service.indexed_ids()
+            for doc in document_service.list_documents(db):
+                if any(chunk.id not in indexed for chunk in doc.chunks):
+                    embedding_service.index_document(db, doc.id)
 
 
 def prepare_demo_once():
@@ -255,15 +311,26 @@ def sample_button(key: str):
 # ---------------- Câu hỏi gợi ý ----------------
 @st.cache_data
 def dataset_questions() -> list[dict]:
-    """Câu hỏi có đáp án trong bộ đánh giá (evaluation/dataset.json), mỗi câu ghi tài liệu chứa đáp án."""
+    """Câu hỏi có đáp án trong các bộ đánh giá, mỗi câu ghi tài liệu chứa đáp án.
+
+    Gồm câu có đáp án của evaluation/dataset.json và câu hỏi về bảng số liệu của bộ Wikipedia
+    (evaluation/wiki/questions.json), để người xem thử được phần Gemini đọc bảng.
+    """
+    questions = []
     try:
         with open(DATASET_FILE, encoding="utf-8") as f:
-            return json.load(f)["answerable"]
+            questions += json.load(f)["answerable"]
     except (OSError, ValueError, KeyError):
-        return []
+        pass
+    try:
+        with open(WIKI_QUESTIONS_FILE, encoding="utf-8") as f:
+            questions += [q for q in json.load(f) if q.get("type") == "table"]
+    except (OSError, ValueError, TypeError, AttributeError):
+        pass
+    return questions
 
 
-def suggested_questions(filenames: set[str], limit: int = 4) -> list[str]:
+def suggested_questions(filenames: set[str], limit: int = 6) -> list[str]:
     """Vài câu trong bộ đánh giá thuộc các tài liệu đang có, lấy lần lượt từng tài liệu."""
     by_doc: dict[str, list[str]] = {}
     for item in dataset_questions():

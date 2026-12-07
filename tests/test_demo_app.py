@@ -6,6 +6,8 @@ Database, FAISS và thư mục upload nằm trong thư mục tạm của test; G
 
 import json
 import os
+import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 import pytest
@@ -20,8 +22,10 @@ from app.document_service import list_documents
 from app.embedding_service import EmbeddingError, indexed_ids
 from app.models import Question, Topic
 from app.rag_service import RagAnswer, Source
+from ui import common
 
 ROOT = Path(__file__).resolve().parent.parent
+SEED_DIR = ROOT / "demo_seed"
 APP_FILE = ROOT / "streamlit_app.py"
 PAGES = {
     "tong_quan": "ui/tong_quan.py",
@@ -41,6 +45,8 @@ def demo(tmp_path, monkeypatch, fake_embed):
     monkeypatch.setattr(database, "init_db", lambda: None)
     monkeypatch.setattr(document_service, "UPLOAD_DIR", tmp_path / "uploads")
     monkeypatch.setattr(embedding_service, "INDEX_PATH", tmp_path / "faiss" / "chunks.faiss")
+    # Mặc định bỏ dữ liệu làm sẵn của bản demo, để các test bắt đầu từ 3 PDF mẫu; test riêng bật lại.
+    monkeypatch.setattr(common, "SEED_DIR", tmp_path / "no_seed")
 
     calls = {"embed": 0, "answer": 0, "embed_fails": False, "questions": []}
 
@@ -181,6 +187,44 @@ def test_demo_retries_embedding_in_the_next_session(demo):
         docs = list_documents(db)
         assert len(docs) == 3
         assert indexed_ids() == {c.id for d in docs for c in d.chunks}
+
+
+def seed_count(table: str) -> int:
+    with closing(sqlite3.connect(SEED_DIR / "seed.db")) as con:
+        return con.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+
+
+def test_demo_starts_from_the_prepared_seed(demo, monkeypatch):
+    new_session, session_factory, calls = demo
+    monkeypatch.setattr(common, "SEED_DIR", SEED_DIR)
+    at = new_session()
+    assert not at.exception
+    metrics = {m.label: m.value for m in at.metric}
+    assert metrics["Tài liệu"] == str(seed_count("documents"))
+    assert metrics["Lần làm quiz"] == str(seed_count("quiz_attempts"))
+    assert any("dữ liệu mẫu" in c.value for c in at.caption)  # nói rõ lịch sử có sẵn là dữ liệu mẫu
+    assert calls["embed"] == 0  # embedding có sẵn trong chỉ mục, không gọi Gemini
+    with session_factory() as db:
+        assert indexed_ids() == {c.id for d in list_documents(db) for c in d.chunks}
+
+    at = open_page(at, "hoi_dap")
+    wiki = json.loads((ROOT / "evaluation" / "wiki" / "questions.json").read_text(encoding="utf-8"))
+    tables = {q["question"] for q in wiki if q["type"] == "table"}
+    labels = [b.label for b in at.button if b.key and b.key.startswith("suggest_")]
+    assert any(label in tables for label in labels)  # gợi ý có câu hỏi về bảng số liệu
+
+    assert common.restore_demo_seed() is False  # đã có dữ liệu mẫu thì không chép lại
+
+
+def test_demo_seed_never_replaces_other_documents(demo, monkeypatch):
+    _, session_factory, _ = demo
+    monkeypatch.setattr(common, "SEED_DIR", SEED_DIR)
+    pdf = (ROOT / "samples" / "cau_truc_du_lieu.pdf").read_bytes()
+    with session_factory() as db:
+        document_service.process_pdf(db, "cau_truc_du_lieu.pdf", pdf, read_visuals=False)
+    assert common.restore_demo_seed() is False
+    with session_factory() as db:
+        assert [d.filename for d in list_documents(db)] == ["cau_truc_du_lieu.pdf"]
 
 
 def test_qa_is_a_chat_with_expandable_sources(demo):

@@ -6,7 +6,7 @@ import streamlit as st
 
 from app import database
 from app.analytics_service import LEVEL_LABELS, LEVELS, MIN_ANSWERS, RECENT_ANSWERS, topic_progress
-from ui.common import LEVEL_COLORS, PAGES, page_header
+from ui.common import DEMO_HISTORY_NOTE, LEVEL_COLORS, PAGES, is_demo, page_header
 
 BAR_COLORS = {  # màu cột theo mức độ, khớp với màu nhãn
     "can_cai_thien": "#EF4444",
@@ -61,6 +61,8 @@ page_header(
     "Phân tích học tập",
     f"Mức độ thành thạo từng chủ đề, tính trên {RECENT_ANSWERS} câu trả lời gần nhất. Chỉ dùng kết quả làm bài thật.",
 )
+if is_demo():
+    st.caption(DEMO_HISTORY_NOTE)
 
 with database.SessionLocal() as db:
     progress = topic_progress(db)

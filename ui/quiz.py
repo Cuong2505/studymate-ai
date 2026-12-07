@@ -10,7 +10,7 @@ from app import database, quiz_service
 from app.document_service import list_documents
 from app.models import Question, QuizAttempt
 from app.quiz_service import DIFFICULTIES, MAX_QUESTIONS, QuizError, list_attempts, list_topics, submit_quiz
-from ui.common import PAGES, is_demo, local_time, page_header, quota_left, quota_message, reset_quiz, shared_lock, use_quota
+from ui.common import DEMO_HISTORY_NOTE, PAGES, is_demo, local_time, page_header, quota_left, quota_message, reset_quiz, shared_lock, use_quota
 
 
 def quiz_setup(db):
@@ -132,6 +132,8 @@ with database.SessionLocal() as db:
 
     with st.container(border=True, key="card-attempts"):
         st.markdown("#### :material/history: Lịch sử làm bài")
+        if is_demo():
+            st.caption(DEMO_HISTORY_NOTE)
         attempts = list_attempts(db)
         if not attempts:
             st.caption("Chưa có lần làm bài nào.")

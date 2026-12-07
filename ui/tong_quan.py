@@ -8,7 +8,7 @@ from app import database
 from app.analytics_service import score_history, topic_progress
 from app.document_service import list_documents
 from app.models import QuizAttempt
-from ui.common import PAGES, is_demo, local_time, page_header, sample_button
+from ui.common import DEMO_HISTORY_NOTE, PAGES, is_demo, local_time, page_header, sample_button
 
 
 def score_chart(history):
@@ -70,9 +70,7 @@ c3.metric("Lần làm quiz", len(history), icon=":material/quiz:", border=True,
 c4.metric("Tỷ lệ đúng chung", f"{100 * correct / answers:.0f}%" if answers else "–", icon=":material/task_alt:",
           border=True, help="Số câu đúng / số câu đã trả lời trong mọi bài quiz (câu bỏ trống tính là sai).")
 if is_demo():
-    st.caption(
-        ":material/info: Bản demo: lịch sử làm bài dùng chung cho mọi người xem và mất khi ứng dụng khởi động lại."
-    )
+    st.caption(DEMO_HISTORY_NOTE)
 
 if not documents:
     with st.container(border=True, key="card-start"):
